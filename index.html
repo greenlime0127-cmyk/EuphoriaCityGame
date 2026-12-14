@@ -7,9 +7,7 @@
 <meta name="claude:search" content="사이버펑크 디스토피아 텍스트 생존 RPG. 마이크로칩, 스킨웨어, 전뇌화, 사이코스페이스가 있는 세 도시에서 아침·점심·저녁마다 바뀌는 다섯 가지 행동을 골라 살아남는다. 스탯 성장 이벤트와 30가지가 넘는 엔딩, 돌발 사건이 있는 어두운 네온 웹게임. 잔잔한 피아노 배경음.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#090a10;--panel:#12141d;--ink:#dfe3ec;--dim:#8089a0;--chip:#3fd4e6;--usb:#ff3f86;--warn:#ffb13f;--line:#252a3a;--hp:#ff5a5a;--gd:#3fd48a;--gold:#ffd24a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0f5;--panel:#fff;--ink:#151823;--dim:#5a6278;--chip:#007f91;--usb:#d1135f;--warn:#a86400;--line:#cfd4e0;--hp:#c62828;--gd:#0a7a46;--gold:#9a6b00;color-scheme:light}}
-:root[data-theme="dark"]{--bg:#090a10;--panel:#12141d;--ink:#dfe3ec;--dim:#8089a0;--chip:#3fd4e6;--usb:#ff3f86;--warn:#ffb13f;--line:#252a3a;--hp:#ff5a5a;--gd:#3fd48a;--gold:#ffd24a}
+:root{--hi:#fff;--bg:#090a10;--panel:#12141d;--ink:#dfe3ec;--dim:#8089a0;--chip:#3fd4e6;--usb:#ff3f86;--warn:#ffb13f;--line:#252a3a;--hp:#ff5a5a;--gd:#3fd48a;--gold:#ffd24a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 'Noto Sans KR',system-ui,sans-serif}
@@ -18,10 +16,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 'Noto Sans
 #st:empty{display:none}
 #st summary{list-style:none;cursor:pointer}#st summary::-webkit-details-marker{display:none}
 .row{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:13px;color:var(--dim)}
-.row b{color:var(--ink);font-size:15px}
+.row b{color:var(--hi);font-size:15px}
 .bars{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
-.m{position:relative;display:inline-flex;align-items:center;width:100px;height:24px;background:var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
-.m i{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.m{position:relative;display:inline-flex;align-items:center;width:var(--w,100px);height:24px;background:var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
+.m i{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .6s ease}
+.m .lo{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(135deg,#090a10 0 3px,#3a2a5a 3px 6px);border-left:1px solid var(--usb)}
 .m u{position:relative;text-decoration:none;font-size:12px;line-height:1;padding:0 6px;color:#fff;text-shadow:0 0 3px #000;white-space:nowrap}
 .hp{--c:#c0392b}.mind{--c:#2a8ca0}.food{--c:#a97b1d}.heat{--c:#b5334b}.at{--c:#5b5fc7}.usbm{--c:#c2185b}
 .cash{font-weight:700;color:var(--warn)}
@@ -33,7 +32,7 @@ h2{font:400 26px/1.2 'Black Han Sans',sans-serif;margin:10px 0 10px;color:var(--
 /* 로그 */
 .en{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:10px 14px 2px;margin-bottom:10px;scroll-margin-top:90px}
 .en.new{border-color:var(--chip);box-shadow:0 0 0 1px var(--chip) inset}
-.en h3{margin:0 0 8px;font:700 14px/1.5 'Noto Sans KR',sans-serif;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.en h3{margin:0 0 8px;font:700 14px/1.5 'Noto Sans KR',sans-serif;color:var(--hi);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .en h3 .tm{font-size:12px;font-weight:700;border-radius:999px;padding:0 9px;background:var(--chip);color:var(--bg)}
 .en h3 .tm.n{background:var(--dim)}.en h3 .tm.ms{background:var(--gold)}.en h3 .tm.ev{background:var(--warn)}
 .en h3 span.ct{color:var(--dim);font-weight:500}
@@ -135,6 +134,11 @@ button.ch.arm{background:color-mix(in srgb,var(--hp) 16%,var(--panel));animation
 #fx.black{color:#ccc;background:#000;animation:fxb 1.9s forwards}
 @keyframes fxb{0%{opacity:0}20%,70%{opacity:.92}100%{opacity:0}}
 #fx.gold{background:radial-gradient(circle,rgba(255,210,74,.35),transparent 70%);animation:fxh .9s forwards}
+#snd.hint{border-color:var(--usb);animation:pls 1.4s ease-in-out infinite}
+@keyframes pls{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--usb) 35%,transparent)}}
+.guide{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:14px 16px;margin:12px 0;font-size:14px;line-height:1.65}
+.guide h3{margin:0 0 6px;font:700 15px 'Noto Sans KR',sans-serif;color:var(--hi)}
+.guide ul{margin:0;padding-left:18px}.guide li{margin:3px 0}.guide b{color:var(--hi)}.guide .mu{color:var(--usb);font-weight:700}
 #snd{border-radius:999px;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;padding:4px 10px;font-size:13px;opacity:.85}
 .dc{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:var(--bg);pointer-events:none;color:var(--dim);animation:dcf 2.4s forwards}
 .dc b{font:400 64px/1.3 'Black Han Sans',sans-serif;color:var(--usb)}
@@ -168,7 +172,7 @@ body.psy::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;
 <div id="fx"></div>
 <div id="mem" role="dialog" aria-label="USB 기억 재생"></div>
 <main><div id="L"></div><div id="H"></div><div id="C"></div><div id="U"></div></main>
-<button id="snd" type="button">♪ 꺼짐</button>
+<button id="snd" type="button" class="hint">♪ 음악 켜기</button>
 <script>
 const $=s=>document.querySelector(s),L=$('#L'),C=$('#C'),H=$('#H'),U=$('#U'),ST=$('#st');
 const rnd=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),R=a=>a[rnd(a.length)];
@@ -193,7 +197,7 @@ mg.gain.value=.5;mg.connect(AC.destination);f.type='lowpass';f.frequency.value=2
 pb.gain.value=.6;lp.type='lowpass';lp.frequency.value=2200;dl.delayTime.value=.45;fb.gain.value=.4;pb.connect(lp);lp.connect(mg);pb.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp);
 const o=(fr,t,g)=>{const x=AC.createOscillator(),y=AC.createGain();x.type=t;x.frequency.value=fr;y.gain.value=g;x.connect(y);y.connect(f);x.start();return[x,y]};
 o(65.4,'sine',.14);A={sx:(()=>{const g=AC.createGain();g.gain.value=.55;g.connect(AC.destination);return g})(),mg,f,l,lg,pb,b:o(98,'sine',.09),c:o(130.8,'sine',.05),e:o(66,'sawtooth',0)};
-l.frequency.value=.1;lg.gain.value=40;l.connect(lg);lg.connect(f.frequency);l.start();$('#snd').textContent='♪ 켜짐';mood();tune()}catch(x){}}
+l.frequency.value=.1;lg.gain.value=40;l.connect(lg);lg.connect(f.frequency);l.start();$('#snd').textContent='♪ 켜짐';$('#snd').classList.remove('hint');mood();tune()}catch(x){}}
 /* 효과음: 모두 WebAudio로 합성. 우측 아래 ♪ 버튼으로 음악과 함께 켜고 끈다 */
 function tn(fr,d,ty='sine',v=.15,t0=0,f2){const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(fr,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(A.sx);o.start(t);o.stop(t+d+.05)}
 function nz(d,v=.2,f=2000,t0=0,ty='lowpass'){const t=AC.currentTime+t0,n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;fl.type=ty;fl.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(A.sx);s.start(t)}
@@ -231,7 +235,7 @@ function mood(){if(!A)return;const t=AC.currentTime,v=S?(S.mind<=3?1:S.mind<=6?.
 function note(fr,v,d){const t=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);[1,2,3.01].forEach((h,i)=>{const o=AC.createOscillator(),q=AC.createGain();o.frequency.value=fr*h;q.gain.value=[1,.3,.1][i];o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.1)});g.connect(A.pb)}
 const SC=[220,261.6,293.7,329.6,392,440],SP=[220,233.1,311.1,329.6,370,415.3];
 function tune(){const v=S&&S.mind<=3;setTimeout(tune,v?1500+rnd(1800):4000+rnd(5000));if(!A||AC.state!='running'||MEM!=null)return;const n=R(v?SP:SC);note(n,v?.16:.1,v?3:4.5);if(rnd(100)<(v?60:30))note(R(v?SP:SC)/2,.07,5);if(v&&rnd(100)<40)note(n*1.0595,.08,3)}
-$('#snd').onclick=()=>{if(!A){audio();return}if(AC.state==='running'){AC.suspend();$('#snd').textContent='♪ 꺼짐'}else{AC.resume();$('#snd').textContent='♪ 켜짐'}};
+$('#snd').onclick=()=>{if(!A){audio();return}if(AC.state==='running'){AC.suspend();$('#snd').textContent='♪ 음악 켜기'}else{AC.resume();$('#snd').textContent='♪ 켜짐'}};
 /* 로그: 행동마다 카드 하나. 최신 카드만 펼치고 이전 카드는 접어서 변화 칩만 남김 */
 function en(t){L.querySelectorAll('.en.new').forEach(e=>{e.classList.remove('new')});const c=cur=document.createElement('section');c.className='en new';if(t){const h=document.createElement('h3');h.innerHTML=t;c.appendChild(h)}L.appendChild(c);while(L.children.length>30)L.removeChild(L.firstChild)}
 function dv(t){const e=document.createElement('div');e.className='dv';e.textContent=t;L.appendChild(e)}
@@ -243,12 +247,12 @@ b.innerHTML=(m?`<span class="r1"><b>${m[1]}</b></span><span class="r2">${m[2]}</
 const run=()=>{audio();sfx('click');C.innerHTML='';U.innerHTML='';o.f()};
 if((rk&&rk.lethal)||(sl&&sl.lethal)||o.dgl){b.classList.add('dgr');arm(b,run)}else b.onclick=run;C.appendChild(b)});seeNew()}
 /* 스탯 */
-const mx=()=>10+2*S.sk,age=()=>20+Math.floor((S.day-1)/2),cd=()=>CDM[S.cd]||CD[0];
+const mx=()=>10+2*S.sk+(S.mh||0),age=()=>20+Math.floor((S.day-1)/2),cd=()=>CDM[S.cd]||CD[0];
 const fp=()=>(S.city=='veltrac'?9:12)+(S.cd=='infl'?4:0);
 const bonus=a=>S.at[a]+(S.chips.includes(a)?2:0)+(a=='hk'&&S.neuro?1:0)+(a=='cb'?S.sk:0);
-const m=(t,v,x,c)=>`<span class="m ${c}"><i style="width:${clamp(v/x*100,0,100)}%"></i><u>${t}</u></span>`;
+const m=(t,v,x,c,cap,wd)=>{cap=cap||x;return `<span class="m ${c}"${wd?` style="--w:${wd}px"`:''}><i style="width:${clamp(v/cap*100,0,100)}%"></i>${cap>x?`<s class="lo" style="width:${(cap-x)/cap*100}%"></s>`:''}<u>${t}</u></span>`};
 function stats(){if(!S)return;document.body.classList.toggle('psy',S.mind<=3);const lo=S.mind<=3;if(lo&&!stats.lo)sfx('psy');if(!lo&&stats.lo)recover();stats.lo=lo;mood();
-ST.innerHTML=`<div class="row"><b>${CITY[S.city][0]}</b><span>${S.day}일차 · 만 ${age()}세</span><span>${S.per<3?PER[S.per]:'밤'} ${'◆'.repeat(Math.max(0,S.ap))+'◇'.repeat(Math.max(0,2-S.ap))}</span><span class="tag">${cd().n}</span></div><div class="bars">${m('체력 '+S.hp+'/'+mx(),S.hp,mx(),'hp')}${m('정신 '+S.mind+'/'+S.mm,S.mind,10,'mind')}${m('식량 '+S.food,S.food,8,'food')}${m('수배도 '+S.heat+'/6',S.heat,6,'heat')}${m('USB '+S.usb+'/3',S.usb,3,'usbm')}<span class="cash">$${S.cash}</span></div><div class="det">${Object.keys(AN).map(a=>m(AN[a]+' '+bonus(a),bonus(a),12,'at')).join('')}<span>의존 ${S.dep}</span><span>스킨웨어 ${S.sk}/3</span><span>전뇌화 ${S.neuro?'완료':'없음'}</span>${S.chips.map(k=>'<span class="tag">'+CH[k][0]+'</span>').join('')}${S.chips.length>2?'<span style="color:var(--warn)">칩 한도 초과</span>':''}<span>명성 ${S.fame} · 챔피언전 ${S.champ} · 기업 평점 ${S.corp} · 범죄 ${S.crime}</span></div>`}
+ST.innerHTML=`<div class="row"><b>${CITY[S.city][0]}</b><span>${S.day}일차 · 만 ${age()}세</span><span>${S.per<3?PER[S.per]:'밤'} ${'◆'.repeat(Math.max(0,S.ap))+'◇'.repeat(Math.max(0,2-S.ap))}</span><span class="tag">${cd().n}</span></div><div class="bars">${m('체력 '+S.hp+'/'+mx(),S.hp,mx(),'hp',0,clamp(Math.round(10*mx()),100,190))}${m('정신 '+S.mind+'/'+S.mm+(S.mm<10?' (상한 −'+(10-S.mm)+')':''),S.mind,S.mm,'mind',10,S.mm<10?130:100)}${m('식량 '+S.food,S.food,8,'food')}${m('수배도 '+S.heat+'/6',S.heat,6,'heat')}${m('USB '+S.usb+'/3',S.usb,3,'usbm')}<span class="cash">$${S.cash}</span></div><div class="det">${Object.keys(AN).map(a=>m(AN[a]+' '+bonus(a),bonus(a),12,'at')).join('')}<span>의존 ${S.dep}</span><span>스킨웨어 ${S.sk}/3</span><span>전뇌화 ${S.neuro?'완료':'없음'}</span>${S.chips.map(k=>'<span class="tag">'+CH[k][0]+'</span>').join('')}${S.chips.length>2?'<span style="color:var(--warn)">칩 한도 초과</span>':''}<span>명성 ${S.fame} · 챔피언전 ${S.champ} · 기업 평점 ${S.corp} · 범죄 ${S.crime}</span></div>`}
 const NM={hp:'체력',mind:'정신',cash:'크레딧',food:'식량',heat:'수배도'};
 const fx=o=>Object.keys(o).map(k=>NM[k]+' '+(o[k]>0?'+':'−')+Math.abs(o[k])).join(', ');
 function d(o){if(!o)return;const t=[];for(const k in o){const b=S[k];let v=o[k];if(k=='mind'&&v>0&&S.sk>=2)v=Math.max(0,v-1);if(k=='heat'&&v>0&&S.cd=='crack')v++;S[k]=k=='hp'?clamp(b+v,0,mx()):k=='mind'?clamp(b+v,0,S.mm):k=='heat'?clamp(b+v,0,9):Math.max(0,b+v);const x=S[k]-b;if(k=='hp'&&x<=-3)vfx('hurt');if(k=='hp'&&x>=3)sfx('heal');if(k=='cash'&&x>=20)sfx('coin');if(k=='mind'&&x<=-3)glitch();if(x)t.push(`<span class="${(x>0)!=(k=='heat')?'gd':'bd'}">${NM[k]} ${x>0?'+':'−'}${Math.abs(x)}</span>`)}if((o.hp<0||o.mind<0)&&LAST)S.cause=LAST;if(t.length)p(t.join(''),'d');stats()}
@@ -354,7 +358,7 @@ p(`유포리아 미디어 재고: 이 개체에게서 추출된 기억 ${S.sold+
 p('<h2>알아낸 것</h2>');
 p(`세상의 진실과 소문을 ${kn} / ${LT}개 들었다.${kn>=LT*0.6?' 이 도시의 구조를 꽤 안 채로 떠난 셈이다.':kn>=8?' 이 도시가 어떻게 굴러가는지 윤곽은 잡았다.':kn>=1?' 아직 대부분은 소문의 안개 속에 있다.':' 이 도시가 무엇으로 굴러가는지는 끝내 알지 못했다.'}`,'story');
 p(dead?`만 ${ag}세, ${pl}에서 “${S.cause||'알 수 없는 이유'}”라는 순간을 끝으로 숨졌다. 도시에 머문 지 ${days}일째였다.`:`만 ${ag}세, ${pl}에서 「${t}」로 기록이 끝났다. 도시에 머문 지 ${days}일째였다.`,'warn')}
-function end(key){const [t,x]=ED[key];S.over=1;S.endKey=key;cyberOff(1);vfx(DEATH.includes(key)?'black':'gold','');sfx(DEATH.includes(key)?'dead':'win');
+function end(key,force){if(!force&&cur&&cur.querySelector('p')&&!S.over){S.endq=key;ch([{t:'기록의 끝을 확인한다 ▶ (위 기록을 다 읽었다면)',f:()=>end(key,1)}]);return 1}const [t,x]=ED[key];S.over=1;S.endKey=key;cyberOff(1);vfx(DEATH.includes(key)?'black':'gold','');sfx(DEATH.includes(key)?'dead':'win');
 try{localStorage.removeItem('lt_save3')}catch(e){}stats();L.innerHTML='';cur=null;en('');cur.classList.add('end');cur.classList.remove('new');
 p('<div class="big">'+t+'</div>');p(x);
 life(t);ch([{t:'처음부터 다시',f:start}]);return 1}
@@ -373,7 +377,7 @@ function spend(){cyberOff();S.cur=null;S.ap--;if(S.ap<=0&&S.per<=2){S.per++;S.ap
 const J='job',SH='shop',BA='basic',SO='social',RK='risk',QU='quest',EN='end',CO=[EN,QU,J,RK,'npc',SH,SO,BA],CL={job:'일자리',shop:'시설',basic:'생활',social:'교류',risk:'위험',quest:'단서',end:'엔딩'};
 const NX=['neurox'],EU=['euphron'],VE=['veltrac'],skp=()=>[80,130,200][S.sk];
 const unl=(k,t)=>()=>{S.fl[k]=1;p('<b>새 선택지</b> '+t+'이(가) 이제 나타날 수 있다.','ok')};
-const conf=(key,id,q)=>{S.endq=key;en('<span class="tm ms">결말</span>이야기가 끝을 향한다');p(q,'warn');ch([{t:'결말을 맞는다',f:()=>end(key)}])};
+const conf=(key,id,q)=>{S.endq=key;en('<span class="tm ms">결말</span>이야기가 끝을 향한다');p(q,'warn');ch([{t:'결말을 맞는다',f:()=>end(key,1)}])};
 const ACT=[
 /* 생활 */
 {id:'food',n:'식량을 산다',cat:BA,lim:3,w:1.3,h:()=>S.cash>=fp(),x:()=>`크레딧 −${fp()}, 식량 +2`,f:()=>{p(R(['합성 단백질 블록과 물을 샀다.','편의점 진열대에서 가장 싼 식량 팩을 집었다.','노점의 따뜻한 국물까지 곁들였다.']));d({cash:-fp(),food:2});spend()}},
@@ -495,6 +499,7 @@ echo:[
 {a:5,k:'진실',t:'“네가 본 프리미엄 기억 중 하나는 내 오후였어. 해변이었는지 부엌이었는지는 모르겠지만, 누군가 내 오후를 사 갔어.”'}],
 zero:[
 {a:0,k:'소문',t:'“세 도시 서버가 서로 다른 회사 거라고? 케이블을 따라가 보면 전부 같은 뿌리에서 나와.” 제로가 낄낄거린다.'},
+{a:1,k:'진실',t:'“사이코스페이스는 원래 AR 보급용 공공망이었어. 세 회사가 인프라를 깔고 서비스 이름만 붙였지. 사고가 터지자 ‘위험 지대’라고 선을 그은 거고.”'},
 {a:2,k:'진실',t:'“접속 차단은 새벽 네 시에 인증키를 갱신해. 그 틈이 우회로야. 그래서 이 바닥 사람들은 새벽에 깨어 있지.”'},
 {a:3,k:'진실',t:'“뉴로밴스, 유포리아, 이지스. 경쟁사가 아니야. 칩을 심고, 기억을 뽑고, 기록을 보관하는 한 줄짜리 공급망이지.”'},
 {a:4,k:'진실',t:'“F.A.T.E.는 정부 기관이 아니야. 세 회사 소유주의 합작 ‘정리반’이지. 문제가 되는 기록과 사람을 함께 지워.”'},
@@ -505,7 +510,7 @@ cy:[
 {a:0,k:'소문',t:'해안 깊은 곳에 ‘첫 번째 접속자’의 방이 있다고 한다. 문은 없고, 열쇠만 있다고.'},
 {a:0,k:'진실',t:'이곳의 데이터 조각은 삭제 대기열에서 새어 나온 기억들이다. 파편 하나하나가 누군가의 하루였다.'},
 {a:0,k:'소문',t:'접속 중 노래 한 소절이 들리면 그 즉시 돌아가야 한다는 말이 있다. 이유를 아는 사람은 없다.'},
-{a:0,k:'진실',t:'사이코스페이스는 설계도에 없던 공간이다. 도시들의 서버 사이 빈틈에서 부산물처럼 자라났다.'},
+{a:0,k:'진실',t:'사이코스페이스는 증강현실을 대중에게 보급하려고 만든 공공 공간이었다. 접속자가 늘고 사고가 이어지자 정부가 차단했지만, 차단은 지금도 구멍투성이다.'},
 {a:0,k:'소문',t:'어떤 접속자는 현실보다 여기서 더 오래 산다고 한다. 몸이 먼저 지쳐 쓰러질 때까지.'},
 {a:0,k:'진실',t:'사이코시스에 빠진 사람의 의식 일부는 이 해안으로 이주한다. 해안의 목소리 중 일부는 아직 살아 있는 사람이다.'}]};
 const LT=Object.values(LORE).reduce((s,a)=>s+a.length,0);
@@ -523,7 +528,7 @@ function arm(b,run){let on=0,tm;b.onclick=()=>{if(on){clearTimeout(tm);return ru
 
 const NPC={
 hana:{n:'닥터 하나',ro:'무허가 의사',c:'neurox',ln:[['골목 안쪽의 불법 진료소. 하나는 장갑을 벗으며 당신을 훑어본다. “새 얼굴이네. 포트 상태부터 볼까?”'],['“또 왔어? 이번엔 어디가 터졌는데.” 하나가 의자를 밀어 준다.'],['“너한텐 외상 장부도 안 달겠다.” 하나가 커피 대신 링거를 건넨다.']],chat:['하나는 수술 도구를 닦으며 중얼거린다. “이 도시 사람들 포트, 결국 전부 같은 곳으로 이어져 있어.”','“사람 고치는 것보다 사람 만드는 게 돈이 돼. 웃기지.”'],
- o:a=>{const c=a>=2?10:25;return[{t:`치료를 부탁한다 (체력 +4, 크레딧 $${c}${a>=2?' · 단골 할인':''})`,off:S.hp>=mx()||S.cash<c,f:()=>{vfx('surgery','치료 중…');d({cash:-c,hp:4});p('하나의 손놀림은 거칠지만 정확하다.','ok');spend()}},{t:'“특별 치료”를 받는다 (체력 전부 회복, 정신 +2 · 한 번만)',off:!(a>=5&&!S.fl.hana5),f:()=>{S.fl.hana5=1;vfx('surgery','특별 치료');d({hp:20,mind:2});p('하나가 숨겨 둔 약품을 아낌없이 썼다. 몸이 새것 같다.','ok');spend()}}]}},
+ o:a=>{const c=a>=2?10:25;return[{t:`치료를 부탁한다 (체력 +4${(S.mh||0)<6?', 최대 체력 +1':''}, 크레딧 $${c}${a>=2?' · 단골 할인':''})`,off:(S.hp>=mx()&&(S.mh||0)>=6)||S.cash<c,f:()=>{vfx('surgery','치료 중…');if((S.mh||0)<6){S.mh=(S.mh||0)+1;p('<span class="gd">최대 체력 +1</span>','d')}d({cash:-c,hp:4});p('하나의 손놀림은 거칠지만 정확하다.','ok');spend()}},{t:'“특별 치료”를 받는다 (체력 전부 회복, 정신 +2 · 한 번만)',off:!(a>=5&&!S.fl.hana5),f:()=>{S.fl.hana5=1;vfx('surgery','특별 치료');S.mh=(S.mh||0)+2;p('<span class="gd">최대 체력 +2</span>','d');d({hp:20,mind:2});p('하나가 숨겨 둔 약품을 아낌없이 썼다. 몸이 새것 같다.','ok');spend()}}]}},
 roy:{n:'로이',ro:'기억 중개인',c:'euphron',ln:[['부스 구석에서 로이가 손짓한다. “기억 사러 왔어, 팔러 왔어? 아니면 소문?”'],['“어, 단골 오셨네.” 로이가 음료를 내려놓는다.'],['“너한테는 시세보다 더 쳐줄 수 있지.” 로이가 목소리를 낮춘다.']],chat:['“행복한 기억이 잘 팔리는 이유? 사람들이 자기 기억은 믿지 못하거든.”','로이는 장부를 넘기며 웃는다. “값은 슬픔이 매겨. 행복은 덤이고.”'],
  o:a=>[{t:'소문을 산다 (크레딧 $20, 정신 +1)',off:S.cash<20,f:()=>{d({cash:-20,mind:1});p(R(['“요즘 이지스가 포트 접속 로그를 사들이고 있어.”','“추출 명단? 그런 게 있다면 뉴록스 지하에 있겠지.”','“유프론 밤거리엔 팔린 기억을 되사려는 사람들이 모여.”']),'story');spend()}},{t:'“완벽한 하루”의 출처를 묻는다 (무료)',off:!(a>=2&&S.q==0),f:()=>{clue();spend()}},{t:'단골가로 기억을 판다 (크레딧 +$40, 정신 −3)',sr:{mind:-3},off:a<3,f:()=>{d({cash:40,mind:-3});S.sold++;p('로이는 값을 후하게 쳐 주었다. 그래도 빈 자리는 빈 자리다.','warn');spend()}}]},
 maya:{n:'마야',ro:'이지스 하청 직원',c:'veltrac',ln:[['구내식당 구석에서 마야가 손을 든다. “여기 앉아요. 안 물어요.”'],['“오늘도 야근이에요.” 마야가 눈으로 감시 카메라를 가리킨다.'],['“당신이라면 믿죠.” 마야가 작은 칩 하나를 소매 안으로 밀어 넣는다.']],chat:['“회사는 우릴 소모품이라고 부르진 않아요. 인력 자원이라고 하죠.”','마야가 쓴웃음을 짓는다. “사택이 회사 거라서, 퇴사하면 집도 없어요.”'],
@@ -656,7 +661,7 @@ p(`<b>${m.t}</b> · ${QN[m.q]} 기억 ${sk?'(건너뜀)':''}`,'story');if(!sk&&f
 if(sk&&g<0){g=Math.ceil(g/2);p('건너뛰어서 상처가 절반으로 줄었다.','sys')}if(m.q==3)S.badN=(S.badN||0)+1;d(Object.assign({cash:-c,mind:g},m.fx||{}));if(m.gr)grow(m.gr,1);
 if(m.at&&!sk)for(const k in m.at){const b=S.at[k];S.at[k]=Math.max(1,b+m.at[k]);if(S.at[k]<b){p(`<span class="bd">${AN[k]} 능력 −${b-S.at[k]}</span>`,'d');p('기억의 상처가 능력에 남았다.','warn')}}
 if(m.q==3&&S.mind>0&&S.mind<=3)p('눈앞이 일그러진다. 이대로면 사이코시스다. 정신을 회복해야 한다.','warn');S.usb--;stats();if(S.usb<=0&&rnd(100)<40){p('<b>강제 종료.</b> 화면이 꺼지고, 행복이 한꺼번에 빠져나간다.','warn');d({mind:-3});glitch()}spend()})}
-function sell(){p('중개 부스의 직원이 웃는다. “어떤 기억을 파실래요? 슬픈 건 싸게 쳐드려요.”','story');ch([{t:'불행한 하루를 판다 (+$14, 정신 −2)',sr:{mind:-2},f:()=>{d({cash:14,mind:-2});S.sold++;spend()}},{t:'평범한 추억을 판다 (+$28, 정신 −3)',sr:{mind:-3},f:()=>{d({cash:28,mind:-3});S.sold++;p('그날의 점심 메뉴가 기억나지 않는다.');spend()}},{t:'소중한 추억을 판다 (+$55, 정신 −4, 정신 상한 −1 영구)',sr:{mind:-4},f:()=>{d({cash:55});S.mm=Math.max(5,S.mm-1);d({mind:-4});S.sold++;p('그날의 얼굴이 기억나지 않는다. 어딘가의 전광판에서 누군가 그것을 보고 있을 것이다. 비워진 자리는 돌아오지 않는다.','warn');spend()}},{t:'그만둔다',f:back}])}
+function sell(){p('중개 부스의 직원이 웃는다. “어떤 기억을 파실래요? 슬픈 건 싸게 쳐드려요.”','story');ch([{t:'불행한 하루를 판다 (+$14, 정신 −2)',sr:{mind:-2},f:()=>{d({cash:14,mind:-2});S.sold++;spend()}},{t:'평범한 추억을 판다 (+$28, 정신 −3)',sr:{mind:-3},f:()=>{d({cash:28,mind:-3});S.sold++;p('그날의 점심 메뉴가 기억나지 않는다.');spend()}},{t:'소중한 추억을 판다 (+$55, 정신 −4, 정신 상한 −1 영구)',sr:{mind:-4},f:()=>{d({cash:55});S.mm=Math.max(5,S.mm-1);p('<span class="bd">정신 상한 −1 (영구)</span>','d');d({mind:-4});S.sold++;p('그날의 얼굴이 기억나지 않는다. 어딘가의 전광판에서 누군가 그것을 보고 있을 것이다. 비워진 자리는 돌아오지 않는다.','warn');spend()}},{t:'그만둔다',f:back}])}
 function clinic(){p('시술소 의사가 칩 카탈로그를 넘긴다. “정부 권장은 최대 두 개입니다. 암시장 칩은… 저희는 모르는 이야기고요.”','story');ch(Object.keys(CH).filter(k=>!S.chips.includes(k)).map(k=>({t:CH[k][0]+' ('+CH[k][1]+')',f:()=>ch([{t:'정식 칩 $60',off:S.cash<60||S.chips.length>=2,f:()=>buy(k,60,0)},{t:'암시장 칩 $25 (감염 위험, 개수 제한 없음)',off:S.cash<25,f:()=>buy(k,25,1)},{t:'돌아간다',f:back}])})).concat([{t:'나간다',f:back}]))}
 function buy(k,pr,bl){vfx('surgery','칩 이식 중…');if(bl)S.black++;d({cash:-pr});S.chips.push(k);p('<b>'+CH[k][0]+'</b>이 포트에 꽂혔다.');if(S.chips.length>2)p('정부 권장 한도를 넘었다. 밤마다 정신이 깎이고 칩 충돌 위험이 있다.','warn');if(bl&&rnd(100)<30){if(chk('hk',8))p('칩 속 바이러스를 간신히 격리했다.');else{p('랜섬웨어다. 시야에 붉은 문구가 번진다.','warn');d({mind:-3,cash:-10})}}spend()}
 function rmchip(){p('의사가 포트에서 칩 하나를 뽑아낸다. 능력도 함께 사라진다.','story');ch(S.chips.filter(k=>k!=S.fc||S.chips.length>2).map(k=>({t:CH[k][0]+'을 제거한다 (크레딧 $15)',f:()=>{vfx('surgery','칩 제거 중…');d({cash:-15});S.chips.splice(S.chips.indexOf(k),1);p('<b>'+CH[k][0]+'</b>을 제거했다. 밤마다 신경을 긁던 소리가 줄었다.','ok');spend()}})).concat([{t:'나간다',f:back}]))}
@@ -719,7 +724,9 @@ const EV=[
 {s:1,h:()=>bonus('cb')>=7,tx:['시비를 거는 자가 당신 앞을 막는다. 근육과 칩이 당신을 알려준다.'],c:[{t:'제압한다 (전투 7)',a:'cb',dc:7,ok:{cash:20,mind:1},ng:{hp:-1},ot:['한 번에 상대가 바닥을 기었다.']}]},
 {s:1,h:()=>S.dep>=3,tx:['손끝이 떨린다. USB 없이는 아무것도 느껴지지 않는다.'],c:[{t:'이겨낸다 (은닉 9)',a:'st',dc:9,ok:{mind:1},ng:{hp:-1,mind:-2},ot:['버텼다. 세상이 천천히 색을 되찾는다.'],nt:['떨림이 멈추지 않는다.']},{t:'USB를 틀어 달랜다',off:()=>S.usb<=0,ok:{mind:2},fn:()=>{S.usb--;S.dep++}}]},
 {s:1,h:()=>S.chips.length>=3,tx:['칩들이 서로 충돌한다. 시야가 갈라지고 손이 의지와 다르게 움직인다.'],c:[{t:'시스템을 재부팅한다 (해킹 9)',a:'hk',dc:9,ok:{mind:1},ng:{mind:-3,hp:-2},ot:['충돌이 가라앉았다.'],nt:['오류가 머리를 관통했다.']},{t:'칩 하나를 뽑는다',fn:()=>{const k=S.chips.pop();p('<b>'+CH[k][0]+'</b>을 포트에서 뽑았다. 능력도 함께 사라진다.','warn')}}]}];
-function event(){const el=EV.filter(e=>!e.h||e.h()),sp2=el.filter(e=>e.s),ge=el.filter(e=>!e.s),e=(sp2.length&&(!ge.length||rnd(100)<65))?R(sp2):R(ge);en('<span class="tm ev">돌발</span>거리에서');if(e.pre)e.pre();if(/사이코시스|발작/.test(e.tx[0]))sfx('psy');if(/검문|갱단/.test(e.tx[0]))sfx('alarm');p(R(e.tx),'story');stats();ch(e.c.map(o=>({t:o.t,off:o.off&&o.off(),f:()=>res(o,go)})))}
+function gate(fn,label){if(!cur||!cur.querySelector('p:not(.d):not(.roll)')){return fn()}ch([{t:label||'다음 기록 보기 ▶ (위 기록을 다 읽었다면)',f:fn}])}
+function event(){gate(event0)}
+function event0(){const el=EV.filter(e=>!e.h||e.h()),sp2=el.filter(e=>e.s),ge=el.filter(e=>!e.s),e=(sp2.length&&(!ge.length||rnd(100)<65))?R(sp2):R(ge);en('<span class="tm ev">돌발</span>거리에서');if(e.pre)e.pre();if(/사이코시스|발작/.test(e.tx[0]))sfx('psy');if(/검문|갱단/.test(e.tx[0]))sfx('alarm');p(R(e.tx),'story');stats();ch(e.c.map(o=>({t:o.t,off:o.off&&o.off(),f:()=>res(o,go)})))}
 /* ===== 능력치·상태 달성 이벤트: 수치가 오르는 즉시 발생 ===== */
 const bk=(id,h,ti,tx,c)=>({id,h,ti,tx:[tx],c});
 const MS=[
@@ -761,7 +768,8 @@ bk('day10',()=>S.day>=10,'10일차','도시가 당신의 이름을 기억하기 
 bk('day20',()=>S.day>=20,'20일차','이 도시에서 스무 날을 넘겼다. 거리에서 눈인사를 건네는 사람들이 생겼다.',[{t:'인사를 받는다',ok:{mind:2}}])];
 const MSD=Object.fromEntries(MS.map(x=>[x.id,x]));
 function chkMs(){MS.forEach(x=>{if(!S.ms[x.id]&&x.h()){S.ms[x.id]=1;S.mq.push(x.id)}})}
-function runMs(){const x=MSD[S.mq.shift()];vfx('gold','');en(`<span class="tm ms">달성</span>${x.ti}`);p(R(x.tx),'story');ch(x.c.map(o=>({t:o.t,off:o.off&&o.off(),f:()=>res(o,go)})))}
+function runMs(){gate(runMs0)}
+function runMs0(){const x=MSD[S.mq.shift()];vfx('gold','');en(`<span class="tm ms">달성</span>${x.ti}`);p(R(x.tx),'story');ch(x.c.map(o=>({t:o.t,off:o.off&&o.off(),f:()=>res(o,go)})))}
 /* 밤 */
 function newCond(){S.cd=wp(CD).id}
 function night(){en('<span class="tm n">밤</span>하루가 끝난다');const o={food:-1,mind:-1},ex=Math.max(0,S.chips.length-2);
@@ -776,7 +784,7 @@ d(o);if(S.mind<=3)p(R(HAL),'warn');if(check())return;dayCard();
 en('<span class="tm">'+S.day+'일차 아침</span><span class="ct">만 '+age()+'세</span>');p(R(MORN),'sys');p('<b>오늘의 도시 · '+cd().n+'</b> — '+cd().tx,'sys');if(S.cd=='smog')p('붉은 스모그에 목이 따갑다.','warn');if((S.day-1)%2==0)p('생일이다. 만 '+age()+'세가 되었다.','story');
 S.shown=S.day*3;save();hub()}
 /* 시작 */
-function start(){cyberOff(1);stats.lo=false;S=null;cur=null;document.body.classList.remove('psy');mood();L.innerHTML='';C.innerHTML='';H.innerHTML='';U.innerHTML='';ST.innerHTML='';p('<h1>유포리아</h1>');p('당신은 태어날 때부터 왼쪽 관자놀이에 USB 포트가 심어져 있었다. 정부가 허락한 행복은 하루 세 번, 그 이상은 범죄다.');p('죽을 때까지 살아라. 그리고 이 도시가 무엇으로 굴러가는지 알아내라.','story');const sv=load(),o=[];if(sv)o.push({t:'이어하기 ('+sv.day+'일차)',f:()=>{S=sv;S.npc=S.npc||{};L.innerHTML='';cur=null;S.shown=-1;hub()}});o.push({t:'새 게임',f:origin});ch(o)}
+function start(){cyberOff(1);stats.lo=false;S=null;cur=null;document.body.classList.remove('psy');mood();L.innerHTML='';C.innerHTML='';H.innerHTML='';U.innerHTML='';ST.innerHTML='';p('<h1>유포리아</h1>');p('당신은 태어날 때부터 왼쪽 관자놀이에 USB 포트가 심어져 있었다. 정부가 허락한 행복은 하루 세 번, 그 이상은 범죄다.');p('죽을 때까지 살아라. 그리고 이 도시가 무엇으로 굴러가는지 알아내라.','story');L.insertAdjacentHTML('beforeend',`<div class="guide"><h3>처음이라면 — 기본 안내</h3><ul><li><span class="mu">♪ 오른쪽 아래 음악 버튼</span>을 눌러 소리를 켜 주세요. 효과음과 배경음이 분위기를 만들어요.</li><li>하루는 <b>아침·점심·저녁</b>이고, 각 시간대마다 <b>행동 2번</b>이에요. 선택지는 5개이며 시간대마다 바뀌어요.</li><li>위쪽 게이지: <b>체력 0 = 사망</b>, <b>정신 0 = 사이코시스</b>, 식량은 밤마다 −1, <b>수배도 6 = 체포</b>. 빗금 친 부분은 영구히 잃은 한도예요.</li><li>선택지의 <b>성공 %</b>를 확인하세요. <span class="mu">☠ 표시</span>가 붙은 선택은 죽을 수 있어서 <b>두 번 눌러야</b> 실행돼요.</li><li>로그를 다 읽은 뒤 나오는 <b>“다음” 버튼</b>을 눌러야 다음 기록으로 넘어가요.</li><li><b>USB 시청</b>은 정신을 회복하지만 악몽이 섞여 있어요. 재생 중 건너뛰면 피해가 절반이에요.</li><li>엔딩은 죽을 때만 나오지 않아요. 조건을 채우면 결말이 열려요. 시술소·NPC·사이코스페이스에서 이 세계의 진실도 들을 수 있어요.</li></ul></div>`);const sv=load(),o=[];if(sv)o.push({t:'이어하기 ('+sv.day+'일차)',f:()=>{S=sv;S.npc=S.npc||{};L.innerHTML='';cur=null;S.shown=-1;hub()}});o.push({t:'새 게임',f:origin});ch(o)}
 function origin(){L.innerHTML='';cur=null;p('<h2>출신 도시</h2>');p('당신 역시 부모에게서 태어난 평범한 인간이었다. 어느 도시에서 태어났는가.');ch([{t:'뉴록스: 칩 공장 노동자의 자녀 (크레딧 +20)',f:()=>pick('neurox',{cash:20})},{t:'유프론: 기억 상인의 조카 (식량 +2)',f:()=>pick('euphron',{food:2})},{t:'벨트랙: 기업 사택 출신 (크레딧 +10, 식량 +1)',f:()=>pick('veltrac',{cash:10,food:1})}])}
 function pick(city,b){L.innerHTML='';cur=null;p('<h2>첫 마이크로칩</h2>');p('정부가 권장하는 능력은 최대 두 개. 첫 칩은 무료로 이식된다. 능력 판정은 훈련과 일로 성장한다.');ch(Object.keys(CH).map(k=>({t:CH[k][0]+': '+CH[k][1],f:()=>{S={day:1,hp:10,mind:10,mm:10,cash:50,food:4,heat:0,usb:3,ap:2,per:0,dep:0,city,chips:[k],fc:k,at:{cb:1,hk:1,ch:1,st:1},xp:{cb:0,hk:0,ch:0,st:0},win:{cb:0,hk:0,ch:0,st:0},sk:0,neuro:0,q:0,sold:0,theft:0,psp:0,over:0,born:city,jobs:{},wc:{},usbN:0,trav:0,black:0,gave:0,used:{},offer:null,av:[],nw:{},ms:{},mq:[],fl:{},fame:0,champ:0,corp:0,crime:0,cd:'calm',npc:{},kn:{},badN:0,cod:'',cur:null,shown:-1};for(const x in b)S[x]+=b[x];L.innerHTML='';cur=null;p(ARR[city],'story');hub()}})))}
 start();
