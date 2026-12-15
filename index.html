@@ -165,6 +165,37 @@ body.cyb p.ok,body.cyb p.bad,body.cyb p.story,body.cyb p.warn{border-radius:0!im
 body.psy::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(transparent 35%,rgba(110,0,20,.6));animation:fl 2.7s infinite}
 @keyframes fl{0%,100%{opacity:.75}45%{opacity:1}50%{opacity:.25}55%{opacity:1}}
 }
+
+/* ===== 컴팩트 상태 표시: 모바일에서 화면을 덜 가리도록 ===== */
+#st{padding:6px 12px 7px;border-radius:0 0 18px 18px}
+#st .row{font-size:12px;gap:0 10px}
+#st .row b{font-size:13px}
+#st .row .tag{font-size:11px;padding:0 7px}
+#st .bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:5px}
+#st .bars .m{width:auto;height:19px}
+#st .bars .m u{font-size:10.5px;padding:0 3px}
+#st .dt{margin-top:4px}
+#st .dt summary{display:inline-block;font-size:11px;color:var(--dim);padding:0 9px;border:1px solid var(--line);border-radius:999px}
+#st .dt[open] summary{color:var(--chip);border-color:var(--chip)}
+#st .dt .det{max-height:34vh;overflow:auto;margin-top:6px}
+/* ===== 정신 2 이하 / 1: 화면 일그러짐 ===== */
+#fx.madness{color:#ff3b4e;font-size:26px;background:repeating-linear-gradient(0deg,rgba(255,0,40,.22) 0 2px,transparent 2px 5px),radial-gradient(transparent 20%,rgba(120,0,15,.88));text-shadow:3px 0 #0ff,-3px 0 #f0f;animation:fxs 1.7s forwards}
+body.psy2 .en p,body.psy2 button.ch{text-shadow:1.5px 0 #f005,-1.5px 0 #0ff5}
+body.psy1 .en p,body.psy1 button.ch{text-shadow:2.5px 0 #f00b,-2.5px 0 #0ffb}
+body.psy1 .m.mind i{background:#ff1030}
+@media (prefers-reduced-motion:no-preference){
+body.psy2 #L{animation:pj2 4s infinite steps(1)}
+body.psy1 #L{animation:pj1 1.1s infinite steps(1)}
+body.psy2 #st .m.mind,body.psy1 #st .m.mind{animation:shk .5s infinite}
+body.psy1 #st{animation:pj2 1.5s infinite steps(1)}
+body.psy2::after{background:radial-gradient(transparent 28%,rgba(130,0,20,.75))}
+body.psy1::after{background:radial-gradient(transparent 12%,rgba(170,0,20,.9));animation:fl1 .8s infinite}
+body.psy1::before{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px);mix-blend-mode:screen;animation:stat .2s steps(2) infinite}
+}
+@keyframes pj2{0%,86%,100%{transform:none;filter:none}88%{transform:translate(-3px,1px) skewX(-2deg);filter:hue-rotate(40deg)}92%{transform:translate(4px,-1px);filter:contrast(1.4)}96%{transform:translate(-1px,0) skewX(1deg)}}
+@keyframes pj1{0%{transform:none;filter:none}12%{transform:translate(-6px,2px) skewX(-4deg);filter:hue-rotate(90deg) saturate(2)}24%{transform:translate(5px,-3px);filter:invert(.9)}30%{transform:none;filter:none}55%{transform:translate(3px,1px) skewX(3deg);filter:blur(1px) contrast(1.6)}62%{transform:none;filter:none}80%{transform:translate(-4px,0);filter:hue-rotate(200deg)}88%{transform:none;filter:none}}
+@keyframes fl1{0%,100%{opacity:.9}20%{opacity:.35}25%{opacity:1}60%{opacity:.5}65%{opacity:1}}
+@keyframes stat{50%{transform:translateY(2px)}}
 </style>
 </head>
 <body>
@@ -221,7 +252,12 @@ day:()=>{tn(440,.7,'sine',.1);tn(330,1,'sine',.1,.18)},
 alarm:()=>{[0,.25].forEach(t=>tn(1000,.16,'square',.07,t))},
 dead:()=>{tn(220,2.2,'sawtooth',.1,0,50);nz(.8,.12,500)},
 breath:()=>{const t=AC.currentTime,n=Math.floor(AC.sampleRate*3.2),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const sr=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();sr.buffer=b;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1400,t+1.3);f.frequency.linearRampToValueAtTime(380,t+3);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+1.2);g.gain.linearRampToValueAtTime(.13,t+1.5);g.gain.exponentialRampToValueAtTime(.0001,t+3.1);sr.connect(f);f.connect(g);g.connect(A.sx);sr.start(t);tn(62,.25,'sine',.14,.15,45);tn(58,.3,'sine',.1,1.05,42)},
-win:()=>{[392,494,587,784,988].forEach((f,i)=>tn(f,.9,'sine',.1,i*.18))}};
+win:()=>{[392,494,587,784,988].forEach((f,i)=>tn(f,.9,'sine',.1,i*.18))},
+psy2:()=>{tn(196,2,'sine',.08);tn(207.6,2,'sine',.08);tn(98,1.8,'sawtooth',.05,0,70);nz(.6,.07,1200,.2)},
+madness:()=>{nz(1.2,.18,3000,0,'highpass');tn(60,1.6,'sawtooth',.14,0,30);tn(1760,.6,'square',.05,.1,200);tn(932,.8,'sawtooth',.06,.3,1200)},
+heart:()=>{tn(55,.12,'sine',.3,0,38);tn(55,.14,'sine',.24,.19,36)},
+whisper:()=>{nz(1,.06,1500,0,'bandpass');nz(.6,.04,3200,.5,'bandpass');tn(R([233,247,262]),1.2,'sine',.03,.1)},
+static:()=>{nz(.35,.14,5500,0,'highpass');tn(70+rnd(40),.3,'square',.05,0,40)}};
 function sfx(k){if(!A||!AC||AC.state!='running')return;try{(SFX[k]||(()=>{}))()}catch(e){}}
 /* 기억 재생 전용 배경음: 현실의 낮은 드론을 줄이고 오르골·패드로 바꾼다(저화질=잡음, 손상=불협화음) */
 function mbox(f,q){const t=AC.currentTime,det=q==0?(Math.random()-.5)*60:0;[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i?'triangle':'sine';o.frequency.value=f*h;o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime([.16,.06,.03][i],t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+(q==2?1.7:1.1));o.connect(g);g.connect(A.pb);o.start(t);o.stop(t+2)})}
@@ -231,7 +267,7 @@ const sc=q==3?[277,311,370,392,466]:q==0?[330,392,440,494]:[392,440,523,587,659,
 const step=()=>{if(!A||AC.state!='running')return;try{const f=R(sc);mbox(f,q);if(q==2&&n%4==0)pad();if(q==3&&n%3==0)tn(f/4,1.2,'sawtooth',.05,0,f/4*.94);if(q==0&&rnd(100)<50)nz(.04,.05,6000,0,'highpass')}catch(e){}n++};
 step();MT=setInterval(step,q==0?850:q==2?520:680)}
 function memEnd(){MEM=null;clearInterval(MT);if(A)A.mg.gain.setTargetAtTime(.5,AC.currentTime,.6)}
-function mood(){if(!A)return;const t=AC.currentTime,v=S?(S.mind<=3?1:S.mind<=6?.3:0):0,T=(q,x)=>q.setTargetAtTime(x,t,1.5);T(A.b[0].frequency,98-5.6*v);T(A.c[0].frequency,130.8+10*v);T(A.e[1].gain,.05*v);T(A.f.frequency,240+700*v);T(A.l.frequency,.1+5*v);T(A.lg.gain,40+300*v)}
+function mood(){if(!A)return;const t=AC.currentTime,v=S?(S.mind<=1?2:S.mind<=2?1.5:S.mind<=3?1:S.mind<=6?.3:0):0,T=(q,x)=>q.setTargetAtTime(x,t,1.5);T(A.b[0].frequency,98-5.6*v);T(A.c[0].frequency,130.8+10*v);T(A.e[1].gain,.05*v);T(A.f.frequency,240+700*v);T(A.l.frequency,.1+5*v);T(A.lg.gain,40+300*v)}
 function note(fr,v,d){const t=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);[1,2,3.01].forEach((h,i)=>{const o=AC.createOscillator(),q=AC.createGain();o.frequency.value=fr*h;q.gain.value=[1,.3,.1][i];o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.1)});g.connect(A.pb)}
 const SC=[220,261.6,293.7,329.6,392,440],SP=[220,233.1,311.1,329.6,370,415.3];
 function tune(){const v=S&&S.mind<=3;setTimeout(tune,v?1500+rnd(1800):4000+rnd(5000));if(!A||AC.state!='running'||MEM!=null)return;const n=R(v?SP:SC);note(n,v?.16:.1,v?3:4.5);if(rnd(100)<(v?60:30))note(R(v?SP:SC)/2,.07,5);if(v&&rnd(100)<40)note(n*1.0595,.08,3)}
@@ -242,8 +278,8 @@ function dv(t){const e=document.createElement('div');e.className='dv';e.textCont
 function p(t,c=''){if(c!='d'&&c!='roll'&&c!='sys')LAST=String(t).replace(/<[^>]+>/g,'');if(!cur)en('');const e=document.createElement('p');e.className=c;e.innerHTML=t;cur.appendChild(e)}
 function seeNew(){const e=L.querySelector('.en.new');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start',behavior:'smooth'})}
 /* 일반 선택지(하위 메뉴): 할 수 없는 항목은 아예 표시하지 않는다 */
-function ch(a){C.innerHTML='';U.innerHTML='';H.innerHTML='';a=a.filter(o=>!o.off);if(!a.length)a=[{t:'돌아간다',f:go}];a.forEach(o=>{const b=document.createElement('button');b.className='ch';const m=o.t.match(/^(.*?)\s*\((.*)\)\s*$/);const rk=o.r?riskHtml(o.r.a,o.r.dc,o.r.ng):null,sl=o.sr?sureHtml(o.sr):null;const ex=(rk?rk.h:'')+(sl?sl.h:'')+(o.dg?`<span class="cp ${o.dgl?'b':'w'}">${o.dg}</span>`:'');
-b.innerHTML=(m?`<span class="r1"><b>${m[1]}</b></span><span class="r2">${m[2]}</span>`:`<span class="r1"><b>${o.t}</b></span>`)+(ex?`<span class="cps">${ex}</span>`:'');
+function ch(a){C.innerHTML='';U.innerHTML='';H.innerHTML='';a=a.filter(o=>!o.off);if(!a.length)a=[{t:'돌아간다',f:go}];a.forEach(o=>{const b=document.createElement('button');b.className='ch';const m=adjT(o.t).match(/^(.*?)\s*\((.*)\)\s*$/);const rk=o.r?riskHtml(o.r.a,o.r.dc,o.r.ng):null,sl=o.sr?sureHtml(o.sr):null;const ex=(rk?rk.h:'')+(sl?sl.h:'')+(o.dg?`<span class="cp ${o.dgl?'b':'w'}">${o.dg}</span>`:'');
+b.innerHTML=(m?`<span class="r1"><b>${m[1]}</b></span><span class="r2">${m[2]}</span>`:`<span class="r1"><b>${adjT(o.t)}</b></span>`)+(ex?`<span class="cps">${ex}</span>`:'');
 const run=()=>{audio();sfx('click');C.innerHTML='';U.innerHTML='';o.ask?askEnd(o):o.f()};
 if((rk&&rk.lethal)||(sl&&sl.lethal)||o.dgl){b.classList.add('dgr');arm(b,run)}else b.onclick=run;C.appendChild(b)});seeNew()}
 /* 스탯 */
@@ -251,14 +287,26 @@ const mx=()=>10+2*S.sk+(S.mh||0),age=()=>19+S.day,cd=()=>CDM[S.cd]||CD[0];
 const fp=()=>(S.city=='veltrac'?9:12)+(S.cd=='infl'?4:0);
 const bonus=a=>S.at[a]+(S.chips.includes(a)?2:0)+(a=='hk'&&S.neuro?1:0)+(a=='cb'?S.sk:0);
 const m=(t,v,x,c,cap,wd)=>{cap=cap||x;return `<span class="m ${c}"${wd?` style="--w:${wd}px"`:''}><i style="width:${clamp(v/cap*100,0,100)}%"></i>${cap>x?`<s class="lo" style="width:${(cap-x)/cap*100}%"></s>`:''}<u>${t}</u></span>`};
-function stats(){if(!S)return;document.body.classList.toggle('psy',S.mind<=3);const lo=S.mind<=3;if(lo&&!stats.lo)sfx('psy');if(!lo&&stats.lo)recover();stats.lo=lo;mood();
-ST.innerHTML=`<div class="row"><b>${CITY[S.city][0]}</b><span>${S.day}년차 · 만 ${age()}세</span><span>${S.per<3?PER[S.per]:'밤'} ${'◆'.repeat(Math.max(0,S.ap))+'◇'.repeat(Math.max(0,2-S.ap))}</span><span class="tag">${cd().n}</span></div><div class="bars">${m('체력 '+S.hp+'/'+mx(),S.hp,mx(),'hp',0,clamp(Math.round(10*mx()),100,190))}${m('정신 '+S.mind+'/'+S.mm+(S.mm<10?' (상한 −'+(10-S.mm)+')':''),S.mind,S.mm,'mind',10,S.mm<10?130:100)}${m('식량 '+S.food,S.food,8,'food')}${m('수배도 '+S.heat+'/6',S.heat,6,'heat')}${m('USB '+S.usb+'/3',S.usb,3,'usbm')}<span class="cash">$${S.cash}</span><span class="tag">진실 ${Math.round(trP()*100)}%</span><span class="tag">소생 ${S.rv>0?'♥'.repeat(S.rv):'0'}</span></div><div class="det">${Object.keys(AN).map(a=>m(AN[a]+' '+bonus(a),bonus(a),12,'at')).join('')}<span>의존 ${S.dep}</span><span>스킨웨어 ${S.sk}/3</span><span>전뇌화 ${S.neuro?'완료':'없음'}</span>${S.chips.map(k=>'<span class="tag">'+CH[k][0]+'</span>').join('')}${S.chips.length>2?'<span style="color:var(--warn)">칩 한도 초과</span>':''}<span>진실 ${trN()}/${LT}</span><span>${nextTxt()}</span><span>명성 ${S.fame} · 챔피언전 ${S.champ} · 기업 평점 ${S.corp} · 범죄 ${S.crime}</span></div>`}
+/* 정신 2 이하: 화면이 일그러지고 소리가 어긋난다. 1이면 거의 미치기 직전 */
+const ZAL=[...'▓▒░█▌▐╳#%&@?!ㅏㅓ…'];
+function psyLv(){const dg=S.mind<=1?2:S.mind<=2?1:0,b=document.body;b.classList.toggle('psy2',dg==1);b.classList.toggle('psy1',dg==2);const pv=stats.dg||0;stats.dg=dg;if(dg>pv){if(dg==1){sfx('psy2');glitch();if(cur)p('시야 가장자리가 번진다. 글자가 자꾸 흔들린다.','warn')}else{vfx('madness','…끊어진다');if(cur)p('벽이 숨을 쉰다. 글자들이 비명을 지른다. 한 번만 더 흔들리면 끝이다.','warn')}}}
+function corrupt(n){const ps=[...L.querySelectorAll('.en p')].slice(-8);for(let k=0;k<n&&ps.length;k++){const w=document.createTreeWalker(R(ps),NodeFilter.SHOW_TEXT),ns=[];let x;while(x=w.nextNode())if(x.data.trim().length>3)ns.push(x);if(!ns.length)continue;const nd=R(ns);if(nd._o===undefined)nd._o=nd.data;const o=nd._o,a=[...o];for(let j=0,q=2+rnd(4);j<q;j++){const i=rnd(a.length);if(a[i]!=' ')a[i]=R(ZAL)}nd.data=a.join('');setTimeout(()=>{nd.data=o;nd._o=undefined},300+rnd(400))}}
+function psyTick(){if(!S||S.over||S.mind>2||S.mind<=0)return;const hv=S.mind<=1;if(rnd(100)<(hv?65:28))glitch();if(hv||rnd(100)<45)corrupt(hv?4:2);if(rnd(100)<(hv?60:28))sfx(R(hv?['whisper','heart','static','heart']:['whisper','static']))}
+setInterval(psyTick,1300);
+function stats(){if(!S)return;document.body.classList.toggle('psy',S.mind<=3);const lo=S.mind<=3;if(lo&&!stats.lo)sfx('psy');if(!lo&&stats.lo)recover();stats.lo=lo;psyLv();mood();
+const ov=S.chips.length>2?'<span style="color:var(--warn)">칩 한도 초과</span>':'';
+ST.innerHTML=`<div class="row"><b>${CITY[S.city][0]}</b><span>${S.day}년차 · 만 ${age()}세</span><span>${S.per<3?PER[S.per]:'밤'} ${'◆'.repeat(Math.max(0,S.ap))+'◇'.repeat(Math.max(0,2-S.ap))}</span><span class="cash">$${S.cash}</span><span class="tag">${cd().n}</span></div><div class="bars">${m('체력 '+S.hp+'/'+mx(),S.hp,mx(),'hp')}${m('정신 '+S.mind+'/'+S.mm,S.mind,S.mm,'mind',10)}${m('식량 '+S.food,S.food,8,'food')}${m('수배 '+S.heat+'/6',S.heat,6,'heat')}${m('USB '+S.usb+'/3',S.usb,3,'usbm')}</div><details class="dt"${stats.op?' open':''}><summary>상세 정보</summary><div class="det">${Object.keys(AN).map(a=>m(AN[a]+' '+bonus(a),bonus(a),12,'at')).join('')}<span>소생 ${S.rv>0?'♥'.repeat(S.rv):'0'}</span><span>의존 ${S.dep}</span><span>스킨웨어 ${S.sk}/3${S.sk>=2?' (정신 회복 −1)':''}</span><span>전뇌화 ${S.neuro?'완료':'없음'}</span>${S.mm<10?'<span style="color:var(--warn)">정신 상한 −'+(10-S.mm)+'</span>':''}${S.chips.map(k=>'<span class="tag">'+CH[k][0]+'</span>').join('')}${ov}<span>${nextTxt()}</span><span>명성 ${S.fame} · 챔피언전 ${S.champ} · 기업 평점 ${S.corp} · 범죄 ${S.crime}</span></div></details>`;
+const dt=ST.querySelector('details');if(dt)dt.ontoggle=()=>{stats.op=dt.open}}
 const NM={hp:'체력',mind:'정신',cash:'크레딧',food:'식량',heat:'수배도'};
 const fx=o=>Object.keys(o).map(k=>NM[k]+' '+(o[k]>0?'+':'−')+Math.abs(o[k])).join(', ');
-function d(o){if(!o)return;const t=[];for(const k in o){const b=S[k];let v=o[k];if(k=='mind'&&v>0&&S.sk>=2)v=Math.max(0,v-1);if(k=='heat'&&v>0&&S.cd=='crack')v++;S[k]=k=='hp'?clamp(b+v,0,mx()):k=='mind'?clamp(b+v,0,S.mm):k=='heat'?clamp(b+v,0,9):Math.max(0,b+v);const x=S[k]-b;if(k=='hp'&&x<=-3)vfx('hurt');if(k=='hp'&&x>=3)sfx('heal');if(k=='cash'&&x>=20)sfx('coin');if(k=='mind'&&x<=-3)glitch();if(x)t.push(`<span class="${(x>0)!=(k=='heat')?'gd':'bd'}">${NM[k]} ${x>0?'+':'−'}${Math.abs(x)}</span>`)}if((o.hp<0||o.mind<0)&&LAST)S.cause=LAST;if(t.length)p(t.join(''),'d');stats()}
+function d(o){if(!o)return;const t=[];let mr=null;const m0=S.mind;for(const k in o){const b=S[k];let v=o[k];if(k=='mind'&&v>0){mr={req:v};if(S.sk>=2){v=Math.max(0,v-1);mr.sk=1}}if(k=='heat'&&v>0&&S.cd=='crack')v++;S[k]=k=='hp'?clamp(b+v,0,mx()):k=='mind'?clamp(b+v,0,S.mm):k=='heat'?clamp(b+v,0,9):Math.max(0,b+v);const x=S[k]-b;if(k=='hp'&&x<=-3)vfx('hurt');if(k=='hp'&&x>=3)sfx('heal');if(k=='cash'&&x>=20)sfx('coin');if(k=='mind'&&x<=-3)glitch();if(x)t.push(`<span class="${(x>0)!=(k=='heat')?'gd':'bd'}">${NM[k]} ${x>0?'+':'−'}${Math.abs(x)}</span>`)}if((o.hp<0||o.mind<0)&&LAST)S.cause=LAST;if(t.length)p(t.join(''),'d');if(mr){const g=S.mind-m0;if(g<mr.req){const w=[];if(mr.sk)w.push('스킨웨어 Lv'+S.sk+'로 감정이 무뎌져 회복 −1');if(S.mind>=S.mm)w.push(S.mm<10?'정신 상한('+S.mm+')에 이미 도달':'정신이 이미 가득 찼다');if(w.length)p('<span class="cp w">정신 회복 '+(g>0?'+'+g:'없음')+' — '+w.join(' · ')+'</span>','sys')}}stats()}
 const needS=dc=>Math.max(0,dc-5);
-const effS=(a,dc)=>{const b=bonus(a)-(S.mind<=3?1:0)-(S.hp<=3?1:0),def=Math.max(0,needS(dc)-b);return{b,def,e:b-def}};
-function chk(a,dc){const r=2+rnd(6)+rnd(6),x=effS(a,dc),t=r+x.e,ok=t>=dc;p(`🎲 ${AN[a]} 판정 · 주사위 ${r} + 능력 ${x.b}${x.def?' − 부족 페널티 '+x.def:''} = ${t} / 목표 ${dc} → <b>${ok?'성공':'실패'}</b>`,'roll');sfx(ok?'ok':'bad');return ok}
+/* 능력이 쌓일수록 같은 일도 목표가 오른다: 능력 6 → +1, 8 → +2, 10 → +3, 12 → +4 */
+const da=a=>Math.max(0,Math.floor((bonus(a)-4)/2));
+const DM={전투:'cb',해킹:'hk',설득:'ch',은닉:'st'};
+const adjT=s=>typeof s!='string'?s:s.replace(/(전투|해킹|설득|은닉)( 판정 목표 |\s)(\d+)/g,(m,n,mid,v)=>n+mid+(+v+da(DM[n]))).replace(/정신 \+(\d+)(?![\d~])/g,(m,v)=>S.sk>=2?'정신 +'+Math.max(0,v-1):m);
+const effS=(a,dc)=>{dc+=da(a);const b=bonus(a)-(S.mind<=3?1:0)-(S.hp<=3?1:0),def=Math.max(0,needS(dc)-b);return{b,def,e:b-def,dc}};
+function chk(a,dc){const r=2+rnd(6)+rnd(6),x=effS(a,dc),t=r+x.e,ok=t>=x.dc;dc=x.dc;p(`🎲 ${AN[a]} 판정 · 주사위 ${r} + 능력 ${x.b}${x.def?' − 부족 페널티 '+x.def:''} = ${t} / 목표 ${dc} → <b>${ok?'성공':'실패'}</b>`,'roll');sfx(ok?'ok':'bad');return ok}
 function grow(a,n=1){S.xp[a]+=n;while(S.xp[a]>=3&&S.at[a]<10){S.xp[a]-=3;S.at[a]++;p(`<b>${AN[a]}</b> 능력이 올랐다. (기본 ${S.at[a]})`,'ok')}if(S.at[a]>=10)S.xp[a]=0}
 function res(o,cb){let ok=1;if(o.cod)S.cod=o.cod;else if(o.a=='cb')S.cod='fight';
 if(o.a)ok=chk(o.a,o.dc);const t=ok?o.ot:o.nt,tt=t||(o.a?(ok?OKW:NGW):null);if(tt)p(R(tt),ok?'ok':'bad');
@@ -268,7 +316,7 @@ d(e);if(o.fn)o.fn(ok);cb()}
 /* 흐름 */
 function save(){try{localStorage.setItem('lt_save3',JSON.stringify(S))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('lt_save3'));return s&&!s.over?s:null}catch(e){return null}}
-function vfx(k,t){const e=$('#fx');if(!e)return;e.className='';void e.offsetWidth;e.dataset.t=t||'';sfx({cyber:'cyber',surgery:'surgery',hurt:'hurt',black:'black',gold:'ms'}[k]);e.className='on '+k;clearTimeout(vfx.t);vfx.t=setTimeout(()=>{e.className=''},k=='hurt'||k=='gold'?950:1950)}
+function vfx(k,t){const e=$('#fx');if(!e)return;e.className='';void e.offsetWidth;e.dataset.t=t||'';sfx({cyber:'cyber',surgery:'surgery',hurt:'hurt',black:'black',gold:'ms',madness:'madness'}[k]);e.className='on '+k;clearTimeout(vfx.t);vfx.t=setTimeout(()=>{e.className=''},k=='hurt'||k=='gold'?950:1950)}
 function recover(){sfx('breath');const b=document.body;b.classList.add('rec');clearTimeout(recover.t);recover.t=setTimeout(()=>b.classList.remove('rec'),5000);if(cur)p('깊게 숨을 들이쉰다. 일그러졌던 세상이 천천히 제자리로 돌아온다.','sys')}
 function glitch(){sfx('glitch');document.body.classList.remove('gl');void document.body.offsetWidth;document.body.classList.add('gl')}
 function dayCard(){sfx('day');const e=document.createElement('div');e.className='dc';e.innerHTML='<div><b>'+S.day+'년차</b><br>만 '+age()+'세. 한 해를 더 살았다.</div>';document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
@@ -358,7 +406,7 @@ p(`이지스 접속 로그: USB 시청 ${S.usbN}회, 사이코스페이스 ${S.p
 p(`F.A.T.E. 파일: 수배도 ${S.heat}/6, 범죄 ${S.crime}건. 상태: ${dead?'사망 처리 · 파일 보관':'기록 종료'}.`,'sys');
 p(`유포리아 미디어 재고: 이 개체에게서 추출된 기억 ${S.sold+S.theft}건 ${S.sold+S.theft>0?'유통 중':'확인되지 않음'}.`,'sys');
 p('<h2>알아낸 것</h2>');
-p(`세상의 진실과 소문을 ${kn} / ${LT}개 들었다.${kn>=LT*0.6?' 이 도시의 구조를 꽤 안 채로 떠난 셈이다.':kn>=8?' 이 도시가 어떻게 굴러가는지 윤곽은 잡았다.':kn>=1?' 아직 대부분은 소문의 안개 속에 있다.':' 이 도시가 무엇으로 굴러가는지는 끝내 알지 못했다.'}`,'story');
+p(`세상의 진실과 소문을 모아 왔다.${kn>=LT?' 모든 조각이 하나로 맞춰졌다.':kn>=LT*0.6?' 이 도시의 구조를 꽤 안 채로 떠난 셈이다.':kn>=8?' 이 도시가 어떻게 굴러가는지 윤곽은 잡았다.':kn>=1?' 아직 대부분은 소문의 안개 속에 있다.':' 이 도시가 무엇으로 굴러가는지는 끝내 알지 못했다.'}`,'story');
 p(dead?`만 ${ag}세, ${pl}에서 “${S.cause||'알 수 없는 이유'}”라는 순간을 끝으로 숨졌다. 도시에 머문 지 ${days}년째였다.`:`만 ${ag}세, ${pl}에서 「${t}」로 기록이 끝났다. 도시에 머문 지 ${days}년째였다.`,'warn')}
 function end(key,force){if(!force&&cur&&cur.querySelector('p')&&!S.over){S.endq=key;ch([{t:'기록의 끝을 확인한다 ▶ (위 기록을 다 읽었다면)',f:()=>end(key,1)}]);return 1}const [t,x]=ED[key];S.over=1;S.endKey=key;cyberOff(1);vfx(DEATH.includes(key)?'black':'gold','');sfx(DEATH.includes(key)?'dead':'win');
 try{localStorage.removeItem('lt_save3')}catch(e){}stats();L.innerHTML='';cur=null;en('');cur.classList.add('end');cur.classList.remove('new');
@@ -383,7 +431,7 @@ function cyberOff(q){const b=document.body;if(b.classList.contains('cyb')){b.cla
 function go(){cyberOff();S.cur=null;if(!check())hub()}
 function back(){if(S.cur){S.used[S.cur]=Math.max(0,(S.used[S.cur]||0)-1);S.cur=null;p('발길을 돌렸다.','sys')}go()}
 const sp=()=>{if(!S.over)spend()};
-function spend(){cyberOff();S.cur=null;S.ap--;if(S.ap<=0&&S.per<=2){S.per++;S.ap=2;S.offer=null}stats();if(!check()){chkMs();if(!S.mq.length&&S.per<=2&&rnd(100)<32)event();else hub()}}
+function spend(){cyberOff();const ci=S.cur;S.cur=null;if(ci)overhear(ci);S.ap--;if(S.ap<=0&&S.per<=2){S.per++;S.ap=2;S.offer=null}stats();if(!check()){chkMs();if(!S.mq.length&&S.per<=2&&rnd(100)<32)event();else hub()}}
 /* ===== 행동 풀: 매 시간대마다 이 중 5개가 무작위로 제시된다 ===== */
 const J='job',SH='shop',BA='basic',SO='social',RK='risk',QU='quest',EN='end',CO=[EN,QU,'inv',J,RK,'npc',SH,SO,BA],CL={inv:'조사',job:'일자리',shop:'시설',basic:'생활',social:'교류',risk:'위험',quest:'단서',end:'엔딩'};
 const NX=['neurox'],EU=['euphron'],VE=['veltrac'],skp=()=>[80,130,200][S.sk];
@@ -524,20 +572,76 @@ cy:[
 {a:0,k:'진실',t:'사이코스페이스는 증강현실을 대중에게 보급하려고 만든 공공 공간이었다. 접속자가 늘고 사고가 이어지자 정부가 차단했지만, 차단은 지금도 구멍투성이다.'},
 {a:0,k:'소문',t:'어떤 접속자는 현실보다 여기서 더 오래 산다고 한다. 몸이 먼저 지쳐 쓰러질 때까지.'},
 {a:0,k:'진실',t:'사이코시스에 빠진 사람의 의식 일부는 이 해안으로 이주한다. 해안의 목소리 중 일부는 아직 살아 있는 사람이다.'}]};
+
+/* 출처별 이야기: gen=현실의 장소·행동 / usb=USB 기억 속 / cy=사이버스페이스 안 / 나머지=NPC와 대화할 때만 */
+['shore','log','shore','queue','shore','barrier','shore','log'].forEach((w,i)=>LORE.cy[i].w=[w]);
+LORE.cy.push(
+{a:0,k:'진실',w:['barrier'],t:'차단 장벽의 구멍은 누군가 일부러 남겨 둔 것이다. 구멍의 크기는 접속자 수에 맞춰 조절된다. 막는 장벽이 아니라 거르는 체다.'},
+{a:0,k:'진실',w:['queue'],t:'삭제 대기열의 번호는 현실의 사망 진단 번호와 일치한다. 번호가 먼저 생기고, 사람이 나중에 죽는다.'},
+{a:0,k:'소문',w:['queue'],t:'대기열 맨 앞에는 이름 없는 사람이 서 있다. 차례는 영원히 오지 않는다고 한다.'},
+{a:0,k:'진실',w:['log'],t:'접속자 로그의 첫 항목은 “USER_0000001”. 접속 시각은 사이코스페이스가 공개되기 4년 전이다.'},
+{a:0,k:'진실',w:['room'],t:'방 안에 걸린 포트 도면의 날짜는 공공 사이코스페이스 공개일보다 앞선다. 공공망은 포트 사용자를 끌어모으는 미끼였다.'},
+{a:0,k:'소문',w:['room'],t:'방의 열쇠는 모든 사실을 아는 사람에게만 모양을 드러낸다고 한다.'},
+{a:0,k:'진실',w:['barrier'],t:'장벽 안쪽의 경고문은 접속을 막으려는 것이 아니라 “반출”을 막으려는 것이다. 현실로 가져올 수 없는 데이터가 따로 있다.'},
+{a:0,k:'진실',w:['log'],t:'사망한 접속자 목록에는 현실에서 아직 숨 쉬는 사람의 이름이 섞여 있다. 돌아오지 않은 의식들이다.'});
+LORE.gen=[
+{a:0,k:'진실',w:['clinic'],t:'대기실 직원이 서류를 넘기며 중얼거린다. “약관 12쪽 맨 아래, ‘포트 데이터의 제3자 활용’ 항목에 서명한 사람이 이 도시 전원이야. 아무도 거기까지 안 읽지.”'},
+{a:0,k:'진실',w:['clinic'],n:6,t:'폐기함의 칩은 폐기되지 않는다. 세척되어 다른 사람의 포트에 재이식된다. 능력이 사라졌다는 사람의 칩은 지금 누군가의 머릿속에서 돌아가고 있다.'},
+{a:0,k:'소문',w:['clinic'],t:'수술대 위에서 마취가 깊어지면 환자들이 같은 문장을 중얼거린다고 한다. “아직 안 끝났어요. 다음 분 불러 주세요.”'},
+{a:0,k:'진실',w:['clinic'],n:14,s:['hk',6],t:'시술 장비의 진단 로그에는 환자의 포트 번호와 함께 “마지막 추출 시각”이 찍힌다. 어젯밤 새벽 세 시 반. 당신의 기록에도 그 칸이 있다.'},
+{a:0,k:'진실',w:['market'],t:'중개 부스 단말기 구석에 “재판매 횟수”가 찍힌다. 같은 기억이 열두 번째로 팔리는 중이다. 처음 그것을 산 사람은 이미 이 세상에 없다.'},
+{a:0,k:'소문',w:['market'],t:'프리미엄 기억이 한 사람의 것이 아니라는 말이 돈다. 여러 사람의 하루를 겹쳐서 가장 행복한 부분만 이어 붙인다고.'},
+{a:0,k:'진실',w:['market'],n:8,t:'구매자 명단 상위 열 곳은 전부 이지스 소속 법인이다. 유포리아 미디어는 소매점일 뿐, 기억의 진짜 손님은 따로 있다.'},
+{a:0,k:'소문',w:['market'],t:'기억을 판 사람이 석 달 안에 같은 장소를 서성인다고 한다. 빈자리가 무엇이었는지 확인하러 돌아오는 거라고.'},
+{a:0,k:'진실',w:['corp'],t:'사원 단말기의 야간 작업 목록에 “교정 데이터 배포”가 새벽마다 걸려 있다. 대상은 “전 시민, 개별 맞춤”.'},
+{a:0,k:'소문',w:['corp'],t:'이지스 최고층에는 사람이 한 명도 근무하지 않는다고 한다. 불이 켜진 층은 전부 서버라고.'},
+{a:0,k:'진실',w:['corp'],n:10,t:'경비 교대표 맨 아래 칸: “F.A.T.E. 연락관 상주(5층)”. 정부 기관이 기업 건물 안에 방을 두고 있다.'},
+{a:0,k:'소문',w:['arena'],t:'격투장 의사들은 부상보다 먼저 패자의 포트 로그를 확인한다. 몸값보다 기록이 비싸다는 말이 돈다.'},
+{a:0,k:'진실',w:['arena'],n:6,t:'용병단 계약서의 “사망 시 처리” 조항: 포트 속 기억은 고용주 소유. 죽은 병사의 마지막 전투가 USB 시장에 오른다.'},
+{a:0,k:'소문',w:['street'],t:'밤거리에서 자는 이들은 포트가 일찍 꺼진 사람들이라고 한다. 꺼진 포트의 주인은 도시 장부에서 조용히 지워진다고.'},
+{a:0,k:'진실',w:['street'],n:5,t:'급식소 배급 죽에는 미량의 정서 안정제가 섞여 있다. 사람들이 조용한 건 가난해서만이 아니다.'},
+{a:0,k:'진실',w:['street'],n:12,t:'청소 드론의 경로는 늘 같지만 단 하나 예외가 있다. 포트 사망자가 나온 골목은 하루 만에 치워진다. 누군가 드론보다 먼저 알려 주는 것이다.'},
+{a:0,k:'진실',w:['net'],s:['hk',4],t:'전광판 파형을 풀면 “접속 확인 ✓”가 세 초마다 반복된다. 광고는 시청자의 포트가 살아 있는지 점검하는 신호기다.'},
+{a:0,k:'소문',w:['net'],t:'해커 채널에는 “0번 글”이 고정돼 있다고 한다. 쓴 사람은 없는데 작성자 칸에는 “first”라고 적혀 있다.'},
+{a:0,k:'진실',w:['net'],n:12,s:['hk',6],t:'세 회사의 서버 인증서를 대조하면 발급 시각이 초 단위로 일치한다. 이름만 셋인 하나의 회사다.'}];
+LORE.usb=[
+{a:0,k:'진실',mem:'완벽한 하루 · 편집본',t:'제작 노트의 한 줄이 머리에 남는다. “원본 보유자 감정 곡선 보정.” 완벽한 하루는 한 사람의 하루를 모델로 다듬어 찍어 낸 상품이다.'},
+{a:0,k:'진실',mem:'기억 주인의 마지막 장면',t:'케이블에 묶인 채 눈을 감는 사람. 마지막 순간까지 그의 포트는 행복을 뽑아내고 있었다. 추출은 주인이 죽는 순간에도 멈추지 않는다.'},
+{a:0,k:'진실',mem:'삭제 대기열',t:'화면 아래의 “폐기 예정”이라는 문구는 틀렸다. 지워진 기억은 정리를 거쳐 다시 유통된다. 버려지는 것은 사람뿐이다.'},
+{a:0,k:'진실',mem:'추출실의 천장',t:'천장 패널에서 내려온 선의 규격이 시민 침대 밑 케이블과 같다. 추출은 밤마다 각자의 집 안에서 이루어진다.'},
+{a:0,k:'소문',mem:'복제된 나',t:'같은 기억이 여러 사람에게 동시에 팔린다는 소문이 있다. 복제본마다 눈이 조금씩 다르게 감겨 있다고.'},
+{a:0,k:'진실',mem:'웃는 얼굴들',t:'화면 속 군중은 같은 얼굴 몇 개를 복제한 합성이다. “행복한 군중” 소재는 시장에서 따로 거래된다.'},
+{a:0,k:'소문',mem:'광고가 섞인 기억',t:'기억 사이에 끼어드는 광고는 시청자의 반응을 수집하는 장치라는 소문이다. 어느 장면에서 눈을 돌리는지까지 기록된다고.'},
+{a:0,k:'진실',mem:'팔려 간 목소리',t:'기억에서 목소리만 따로 떼어 파는 시장이 있다. 누군가의 가족 목소리가 지금 광고 합성에 쓰이고 있다.'},
+{a:0,k:'진실',mem:'타인의 마지막 순간',t:'사망 직전의 기억이 가장 비싸다. 일부는 사망 시각에 맞춰 추출됐다는 문서가 있다. 우연이 아니다.'},
+{a:0,k:'소문',mem:'끝나지 않는 복도',t:'복도의 형광등 배열은 사이코스페이스 접속 터널의 구조와 같다고 한다. 길을 잘못 든 접속자들이 이런 복도를 걷는다고.'}];
 const LT=Object.values(LORE).reduce((s,a)=>s+a.length,0);
 const loreLeft=(id,a)=>(LORE[id]||[]).map((x,i)=>({...x,key:id+'#'+i})).filter(x=>x.a<=a&&!(S.kn||{})[x.key]);
-function hear(id,a){S.kn=S.kn||{};const l=loreLeft(id,a==null?9:a);if(!l.length)return 0;const x=R(l);S.kn[x.key]=1;
-p(`<span class="lk ${x.k=='진실'?'t':'r'}">${x.k}</span>${x.t}`,'story');p(`<span class="cp x">알아낸 이야기 ${Object.keys(S.kn).length} / ${LT}</span>`,'sys');sfx('ms');truthMs();return 1}
+const AREA={shore:'데이터 해안',barrier:'차단 장벽',log:'접속자 로그',queue:'삭제 대기열',room:'첫 번째 접속자의 방'};
+function showLore(x,src){S.kn[x.key]=1;if(src)p(`<span class="cp x">${src}</span>`,'sys');p(`<span class="lk ${x.k=='진실'?'t':'r'}">${x.k}</span>${x.t}`,'story');sfx('ms');truthMs();return 1}
+/* NPC 대화·사이버스페이스 전용 이야기를 듣는다 */
+function hear(id,a,tag){S.kn=S.kn||{};const l=loreLeft(id,a==null?9:a).filter(x=>!tag||!x.w||x.w.includes(tag));if(!l.length)return 0;const x=R(l);return showLore(x,id=='cy'?'사이버스페이스 · '+AREA[x.w[0]]:null)}
 const trN=()=>Object.keys(S.kn||{}).length,trP=()=>trN()/LT;
-const nextTxt=()=>['다음 목표: 진실 3조각 이상 → 유프론 중개인','다음 목표: 진실 25% · 6년차 이후 → 뉴록스 클리닉 서버','다음 목표: 진실 50% · 12년차 이후 → 이지스 데이터센터','마지막 선택을 앞두고 있다'][Math.min(3,S.q||0)];
-function clue(){clue0();hearAny(2);hearAny(2)}
-function got(){got0();hearAny(4);hearAny(4);hearAny(4)}
-function hearLeft(){S.kn=S.kn||{};const a=1+Math.floor(trP()*5);return Object.keys(LORE).reduce((n,id)=>n+loreLeft(id,a).length,0)}
-function hearAny(a){S.kn=S.kn||{};const lim=a==null?1+Math.floor(trP()*5):a,all=[];Object.keys(LORE).forEach(id=>loreLeft(id,lim).forEach(x=>all.push(x)));if(!all.length)return 0;const x=R(all);S.kn[x.key]=1;
-p(`<span class="lk ${x.k=='진실'?'t':'r'}">${x.k}</span>${x.t}`,'story');p(`<span class="cp x">알아낸 이야기 ${trN()} / ${LT}</span>`,'sys');sfx('ms');truthMs();return 1}
-function truthMs(){S.tm=S.tm||{};[25,50,75].forEach(n=>{if(trP()*100>=n&&!S.tm[n]){S.tm[n]=1;S.rv=Math.min(3,(S.rv==null?2:S.rv)+1);en(`<span class="tm ms">진실</span>${n}% 도달`);p(`<b>진실 ${n}%</b>에 도달했다. ${n==25?'엔딩으로 이어질 큰 선택지가 천천히 보이기 시작한다.':n==50?'이제 도시의 가장 깊은 곳을 열 수 있다.':'모든 조각이 맞춰져 간다.'} 소생 기회가 +1 늘었다. (최대 3)`,'ok');sfx('ms')}})}
+/* 현실의 장소·행동 → 들리는 이야기의 종류 */
+const WT={clinic:['clinic','skin','neu','rmchip','quack','trial','chipline','debug','scrapchip','lab','chipinfo','inv_lab'],market:['sell','lounge','errand','model','qa','negot','hype','busk','audit','patron','vip','inv_ledger'],corp:['datain','guard','polit','cctv','adm','fw','vault','hr','exec','inv_hall','inv_trash'],arena:['arena','champ','spar','merc'],street:['scrap','soup','walk','stall','share','hide','ruins','smug','map','labor','plasma','gamble','forge','detox','counsel','rest','food','inv_ask'],net:['inv_net','broker','crew','tr_hk']};
+const AT={};Object.keys(WT).forEach(k=>WT[k].forEach(i=>AT[i]=k));
+const SRC={clinic:'시술소·진료소에서 들은 말',market:'기억 시장에서 들은 말',corp:'이지스 사무동에서 들은 말',arena:'격투장 주변에서 들은 말',street:'골목에서 들은 말',net:'도시망에서 읽은 신호'};
+const genPool=tag=>loreLeft('gen',9).filter(x=>(!tag||x.w.includes(tag))&&trN()>=(x.n||0)&&(!x.s||bonus(x.s[0])>=x.s[1]));
+const genLeft=tag=>{S.kn=S.kn||{};return genPool(tag).length};
+function hearGen(tag){S.kn=S.kn||{};const l=genPool(tag);if(!l.length)return 0;const x=R(l);return showLore(x,SRC[tag||x.w[0]])}
+/* 일하거나 시설을 이용하는 중에 가끔 귀에 걸리는 이야기 (하루 최대 2번, 시간대당 1번) */
+function overhear(id){const tag=AT[id];if(!tag||id.indexOf('inv_')==0||S.over)return;S.lc=S.lc||{};if(S.lc.d!=S.day){S.lc.d=S.day;S.lc.n=0;S.lc.s=-1}const sl=S.day*3+S.per;if(S.lc.n>=2||S.lc.s==sl||rnd(100)>=11||!genLeft(tag))return;S.lc.n++;S.lc.s=sl;hearGen(tag)}
+/* USB 기억을 끝까지 볼 때만 얻는 이야기 */
+function usbLore(m){S.kn=S.kn||{};const l=loreLeft('usb',9).filter(x=>x.mem==m.t);if(l.length&&rnd(100)<80){p('기억의 한 장면이 유난히 선명하다.','sys');showLore(l[0],'기억 속에서')}}
+const nextTxt=()=>['다음 단서: 이야기를 더 모으면 유프론의 기억 중개인이 입을 열지도 모른다','다음 단서: 뉴록스 클리닉 서버에 무언가 있다. 더 알아야 닿을 수 있다','다음 단서: 이지스 데이터센터. 아직 알아야 할 것이 남았다','마지막 선택을 앞두고 있다'][Math.min(3,S.q||0)];
+function clue(){clue0();hearGen();hearGen()}
+function got(){got0();hearGen();hearGen();hearGen()}
+function truthMs(){S.tm=S.tm||{};[25,50,75].forEach(n=>{if(trP()*100>=n&&!S.tm[n]){S.tm[n]=1;S.rv=Math.min(3,(S.rv==null?2:S.rv)+1);en('<span class="tm ms">단서</span>이야기가 맞물린다');p(n==25?'흩어진 이야기들이 서로 맞물리기 시작한다. 엔딩으로 이어질 큰 선택지가 천천히 보이기 시작한다.':n==50?'이제 도시의 가장 깊은 곳을 열 수 있을 것 같다.':'모든 조각이 맞춰져 간다.','ok');p('소생 기회가 +1 늘었다. (최대 3)','ok');sfx('ms')}});
+if(trN()>=LT&&!S.tm[100]){S.tm[100]=1;en('<span class="tm ms">???</span>모든 조각');p('마지막 조각이 맞물리는 소리가 머릿속에서 울린다. 이 도시가 무엇으로 굴러가는지 이제 전부 알겠다. 사이코스페이스의 가장 깊은 곳에서 무언가가 당신을 기다린다.','warn');sfx('win')}}
+ED.hidden=['마지막 접속 종료','모든 조각이 한 줄로 이어진다. 포트는 추출기였고, 사이코스페이스는 미끼였고, “완벽한 하루”는 한 사람의 하루를 복제해 만든 상품이었다. 해안 깊은 곳, 문 없는 방의 열쇠가 당신의 손에서 모양을 드러낸다. 방 안에는 낡은 침대와 접속자 번호 0000001이 적힌 이름표, 그리고 수십 년째 케이블에 묶여 있는 한 사람이 있다. 그가 처음 포트를 설계한 사람이다. 사랑하는 이와 보낸 하루를 딱 한 번만 더 보고 싶었을 뿐인데, 그 하루가 도시 전체의 행복이 되었다. 당신은 그의 손을 잡고 접속을 끊는다. 모든 포트가 동시에 한 번 울린다. 사람들은 제 기억을 되찾고, 전광판의 완벽한 하루는 처음으로 빈 화면이 된다. 누구도 당신의 이름을 모르지만, 그날 이후 도시의 아침은 조금 다른 소리로 시작한다.'];
+ACT.push({id:'e_hidden',n:'첫 번째 접속자의 방을 연다',cat:EN,pin:1,lim:1,h:()=>trN()>=LT,x:'히든 엔딩',f:()=>conf('hidden','e_hidden','해안 깊은 곳의 방. 열쇠가 손 안에서 모양을 드러낸다. 이 문을 열면 이야기는 끝난다.')});
 /* ===== 위험도 표시: 성공 확률과 최악의 결과를 미리 보여 준다 ===== */
-const pS=(a,dc)=>{const e=effS(a,dc).e;let n=0;for(let i=0;i<6;i++)for(let j=0;j<6;j++)if(2+i+j+e>=dc)n++;return Math.round(n/36*100)};
+const pS=(a,dc)=>{const x=effS(a,dc),e=x.e;dc=x.dc;let n=0;for(let i=0;i<6;i++)for(let j=0;j<6;j++)if(2+i+j+e>=dc)n++;return Math.round(n/36*100)};
 const lethal=e=>!e||S.rv>0?'':S.hp+(e.hp||0)<=0?'사망':S.mind+(e.mind||0)<=0?'사이코시스':S.heat+(e.heat||0)>=6?'체포':'';
 const nearTxt=e=>{if(!e)return'';if(e.hp&&S.hp+e.hp<=2)return`실패 시 체력 ${S.hp+e.hp}`;if(e.mind&&S.mind+e.mind<=2)return`실패 시 정신 ${S.mind+e.mind}`;if(e.heat&&S.heat+e.heat>=4)return`실패 시 수배도 ${S.heat+e.heat}`;return''};
 function riskHtml(a,dc,ng){const pc=pS(a,dc);let h=`<span class="cp ${pc>=70?'g':pc>=40?'w':'b'}">성공 ${pc}%</span>`,lt=0;const L2=lethal(ng);
@@ -560,10 +664,10 @@ zero:{n:'제로',ro:'해커 브로커',cy:1,ln:[['익명 채널의 아바타가 
  o:a=>[{t:'코드 조각을 산다 (크레딧 $40, 해킹 경험 +2)',off:S.cash<40,f:()=>{d({cash:-40});grow('hk',2);p('제로가 쓸 만한 코드 조각을 던져 주었다.','ok');spend()}},{t:'의뢰를 받는다 (해킹 판정 목표 10 · 성공 $+60 / 실패 수배도 +1)',r:{a:'hk',dc:10,ng:{heat:1,mind:-1}},f:()=>res({a:'hk',dc:10,ok:{cash:60},ng:{heat:1,mind:-1},ot:['의뢰는 깔끔하게 끝났다.'],nt:['추적 로그가 남았다.']},spend)},{t:'크루 소개를 부탁한다 (새 일거리 해금 · 한 번만)',off:!(a>=3&&!S.fl.crew),f:()=>{unl('crew','익명 크루의 침투 작전')();spend()}}]}};
 function talk(id){const n=NPC[id],a=S.npc[id]||0,lv=a>=5?2:a>=2?1:0;
 p(`<b>${n.n}</b> · ${n.ro} <span style="color:var(--usb)">${'♥'.repeat(Math.min(a,5))}${'♡'.repeat(Math.max(0,5-a))}</span>`,'sys');p(R(n.ln[lv]),'story');
-S.kn=S.kn||{};const nl=loreLeft(id,a).length;ch([{t:'안부를 나눈다 (정신 +1, 친밀도 +1)',f:()=>{p(R(n.chat),'ok');d({mind:1});bond(id);spend()}},{t:`이 세계에 대해 묻는다 (소문·진실 · 들을 이야기 ${nl}개 · 친밀도 +1)`,off:!nl,f:()=>{hear(id,a);bond(id);spend()}}].concat(n.o(a)).concat([{t:'자리를 뜬다',f:back}]))}
+S.kn=S.kn||{};const nl=loreLeft(id,a).length,ab=n.cy?'hk':'ch',dq=id=='sun'?6:n.cy?9:8;ch([{t:'안부를 나눈다 (정신 +1, 친밀도 +1)',f:()=>{p(R(n.chat),'ok');d({mind:1});bond(id);spend()}},{t:`이 세계에 대해 묻는다 (${AN[ab]} 판정 목표 ${dq} · 성공하면 이야기를 듣는다 · 친밀도 +1)`,r:{a:ab,dc:dq,ng:{mind:-1}},f:()=>{bond(id);if(!nl){p('아직은 들려줄 이야기가 없는 듯하다. 더 가까워지면 달라질지도 모른다.','sys');return spend()}res({a:ab,dc:dq,ng:{mind:-1},ot:['상대가 목소리를 낮추고 입을 열었다.'],nt:['상대가 말을 돌렸다. 아직 마음을 다 연 것은 아니다.'],fn:ok=>{if(ok)hear(id,a)}},spend)}}].concat(n.o(a)).concat([{t:'자리를 뜬다',f:back}]))}
 Object.keys(NPC).forEach(id=>{const n=NPC[id];ACT.push({id:'npc_'+id,n:n.n+' 만나기',cat:'npc',c:n.c?[n.c]:null,cy:n.cy,lim:1,w:1.1,x:()=>`${n.ro} · 친밀도 ${S.npc[id]||0}`,f:()=>talk(id)})});
 
-const IV=(id,n,c,a,dc,ng,ot,nt)=>ACT.push({id,n,cat:'inv',c,lim:1,w:2.4,h:()=>hearLeft()>0,a,dc,ng,x:'진실·소문 조각 획득 가능',ot:[ot],nt:[nt],fn:ok=>{if(ok)hearAny()}});
+const IV=(id,n,c,a,dc,ng,ot,nt)=>ACT.push({id,n,cat:'inv',c,lim:1,w:1.2,h:()=>genLeft(AT[id])>0,a,dc:dc+1,ng,x:'이 장소에서만 들을 수 있는 이야기',ot:[ot],nt:[nt],fn:ok=>{if(ok){if(rnd(100)<70)hearGen(AT[id]);else p('별다른 건 나오지 않았다. 헛걸음이었다.','sys')}}});
 IV('inv_net','전광판 신호를 추적한다',null,'hk',7,{heat:1},'광고 사이사이의 짧은 파형이 문장으로 풀린다.','추적 신호가 역으로 퍼졌다. 드론이 방향을 틀었다.');
 IV('inv_ask','사람들에게 은밀히 탐문한다',null,'ch',7,{mind:-1},'입이 무거운 사람의 입에서 한마디가 새어 나왔다.','상대가 입을 다물고 등을 돌렸다.');
 IV('inv_trash','폐기된 기록과 장부를 뒤진다',null,'st',7,{heat:1},'찢긴 서류 사이에서 의미 있는 한 줄을 찾았다.','경비의 손전등이 스쳤다. 서둘러 빠져나왔다.');
@@ -572,7 +676,7 @@ IV('inv_ledger','기억 거래 장부를 몰래 본다',EU,'hk',8,{heat:1},'장�
 IV('inv_hall','사원 열람실의 서버 로그를 본다',VE,'hk',8,{mind:-1},'열람 로그에 지워진 흔적이 남아 있다.','접근 권한 경고가 눈앞을 뒤덮었다.');
 const GN={inv:'단서 추적',end:'★ 중요한 선택',quest:'★ 중요한 선택',job:'일자리',risk:'위험한 일',npc:'사람 만나기',shop:'시설',social:'휴식 · 교류',basic:'생활'};
 const SN={hp:'체력',mind:'정신',food:'식량',heat:'수배도'};
-const cpf=o=>Object.keys(o).map(k=>{const v=o[k],g=(v>0)!=(k=='heat'),sg=v>0?'+':'−';return `<span class="cp ${g?'g':'b'}">${k=='cash'?'$'+sg+Math.abs(v):SN[k]+' '+sg+Math.abs(v)}</span>`}).join('');
+const cpf=o=>Object.keys(o).map(k=>{let v=o[k];if(k=='mind'&&v>0&&S.sk>=2)v=Math.max(0,v-1);const g=(v>0)!=(k=='heat'),sg=v>=0?'+':'−';return `<span class="cp ${g?'g':'b'}">${k=='cash'?'$'+sg+Math.abs(v):SN[k]+' '+sg+Math.abs(v)}</span>`}).join('');
 const AM=Object.fromEntries(ACT.map(o=>[o.id,o]));
 const avail=o=>(!o.c||o.c.includes(S.city))&&(o.lim==null||(S.used[o.id]||0)<o.lim)&&(!o.h||o.h());
 function fill(ids,pool){const o=[...ids],rest=pool.filter(x=>!o.includes(x.id));while(o.length<5&&rest.length){const x=wp(rest);o.push(x.id);rest.splice(rest.indexOf(x),1)}return o}
@@ -580,7 +684,7 @@ function fill(ids,pool){const o=[...ids],rest=pool.filter(x=>!o.includes(x.id));
 function roll(){const av=ACT.filter(o=>!o.cy&&o.cat!=EN&&avail(o));S.av=av.map(o=>o.id);S.nw={};let ids=[];
 shuf(av.filter(o=>o.pin)).slice(0,2).forEach(o=>ids.push(o.id));
 av.filter(o=>o.must).forEach(o=>{if(!ids.includes(o.id))ids.push(o.id)});
-{const iv=av.filter(o=>o.cat=='inv'&&!ids.includes(o.id));if(iv.length&&ids.length<5&&rnd(100)<55)ids.push(wp(iv).id)}
+{const iv=av.filter(o=>o.cat=='inv'&&!ids.includes(o.id));if(iv.length&&ids.length<5&&rnd(100)<25)ids.push(wp(iv).id)}
 const nd=[];if(S.food<=1)nd.push('food');if(S.hp<=4)nd.push('rest');if(S.mind<=4)nd.push(R(['counsel','stall','lounge','walk']));
 nd.forEach(id=>{if(av.some(o=>o.id==id)&&!ids.includes(id)&&ids.length<5)ids.push(id)});
 const jobs=av.filter(o=>o.cat==J&&!ids.includes(o.id));for(let i=0;i<2&&jobs.length&&ids.length<5;i++){const j=wp(jobs);ids.push(j.id);jobs.splice(jobs.indexOf(j),1)}
@@ -590,8 +694,8 @@ function refill(){const av=ACT.filter(o=>!o.cy&&o.cat!=EN&&avail(o)),aid=av.map(
 const nw=av.filter(o=>!S.av.includes(o.id)&&!ids.includes(o.id));S.av=aid;ids=fill(ids,av);
 nw.slice(0,2).forEach(o=>{S.nw[o.id]=1;if(ids.includes(o.id))return;if(ids.length<5)ids.push(o.id);else{const c=ids.map((x,i)=>i).filter(i=>!AM[ids[i]].pin&&!AM[ids[i]].must&&!S.nw[ids[i]]);if(c.length)ids[R(c)]=o.id}});
 S.offer=ids}
-function card(o){const b=document.createElement('button');b.className='ch';b.dataset.c=o.cat;const left=o.lim?`오늘 ${o.lim-(S.used[o.id]||0)}회 남음`:'';const x=typeof o.x=='function'?o.x():o.x;let pt='',rk=null,sl=null;
-if(o.a){rk=riskHtml(o.a,o.dc,o.ng);pt+=`<span class="cp ${bonus(o.a)<needS(o.dc)?'b':'k'}">${AN[o.a]} 판정 · 권장 능력 ${needS(o.dc)} / 내 능력 ${bonus(o.a)}${bonus(o.a)<needS(o.dc)?' (부족: 성공률 크게 ↓)':''}</span>`+rk.h}else if(o.ok){sl=sureHtml(o.ok);pt+=sl.h}if(o.ok&&Object.keys(o.ok).length)pt+=(o.a?'<span class="cp x">성공</span>':'')+cpf(o.ok);if(o.a&&o.ng&&Object.keys(o.ng).length)pt+='<span class="cp x">실패</span>'+cpf(o.ng);if(x)pt+=`<span class="cp x">${x}</span>`;
+function card(o){const b=document.createElement('button');b.className='ch';b.dataset.c=o.cat;const left=o.lim?`오늘 ${o.lim-(S.used[o.id]||0)}회 남음`:'';const x=adjT(typeof o.x=='function'?o.x():o.x);let pt='',rk=null,sl=null;
+if(o.a){rk=riskHtml(o.a,o.dc,o.ng);pt+=`<span class="cp ${bonus(o.a)<needS(o.dc+da(o.a))?'b':'k'}">${AN[o.a]} 판정 · 권장 능력 ${needS(o.dc+da(o.a))} / 내 능력 ${bonus(o.a)}${bonus(o.a)<needS(o.dc+da(o.a))?' (부족: 성공률 크게 ↓)':''}</span>`+rk.h}else if(o.ok){sl=sureHtml(o.ok);pt+=sl.h}if(o.ok&&Object.keys(o.ok).length)pt+=(o.a?'<span class="cp x">성공</span>':'')+cpf(o.ok);if(o.a&&o.ng&&Object.keys(o.ng).length)pt+='<span class="cp x">실패</span>'+cpf(o.ng);if(x)pt+=`<span class="cp x">${x}</span>`;
 b.innerHTML=`<span class="r1"><span class="nm">${o.n}</span>${S.nw[o.id]?'<i class="bg">NEW</i>':''}${o.cat==EN?'<i class="bg">ENDING</i>':''}<em>${left}</em></span><span class="cps">${pt}</span>`;
 const run=()=>{audio();sfx('click');C.innerHTML='';U.innerHTML='';H.innerHTML='';act(o)};if((rk&&rk.lethal)||(sl&&sl.lethal)){b.classList.add('dgr');arm(b,run)}else b.onclick=run;return b}
 function act(o){S.used[o.id]=(S.used[o.id]||0)+1;S.cod='';S.cur=o.id;if(o.vf)vfx(o.vf[0],o.vf[1]);en(`<span class="tm">${PER[S.per]}</span><span class="ct">${CITY[S.city][0]}</span>${o.n}`);
@@ -687,7 +791,7 @@ function w(tier,c){const pool=tier?MEMB:MEMA,bad=pool.filter(x=>x.q==3),good=poo
 S.dep++;S.usbN++;
 viewMem(m,(sk,full)=>{let g=m.m;if(S.dep>=4&&g>0){g--;p('같은 행복에 몸이 무뎌졌다. 효과가 약하다.','warn')}
 p(`<b>${m.t}</b> · ${QN[m.q]} 기억 ${sk?'(건너뜀)':''}`,'story');if(!sk&&full)p(m.l.join('<br>'),'sys');
-if(sk&&g<0){g=Math.ceil(g/2);p('건너뛰어서 상처가 절반으로 줄었다.','sys')}if(m.q==3)S.badN=(S.badN||0)+1;d(Object.assign({cash:-c,mind:g},m.fx||{}));if(m.gr)grow(m.gr,1);
+if(sk&&g<0){g=Math.ceil(g/2);p('건너뛰어서 상처가 절반으로 줄었다.','sys')}if(m.q==3)S.badN=(S.badN||0)+1;d(Object.assign({cash:-c,mind:g},m.fx||{}));if(m.gr)grow(m.gr,1);if(!sk)usbLore(m);
 if(m.at&&!sk)for(const k in m.at){const b=S.at[k];S.at[k]=Math.max(1,b+m.at[k]);if(S.at[k]<b){p(`<span class="bd">${AN[k]} 능력 −${b-S.at[k]}</span>`,'d');p('기억의 상처가 능력에 남았다.','warn')}}
 if(m.q==3&&S.mind>0&&S.mind<=3)p('눈앞이 일그러진다. 이대로면 사이코시스다. 정신을 회복해야 한다.','warn');S.usb--;stats();if(S.usb<=0&&rnd(100)<40){p('<b>강제 종료.</b> 화면이 꺼지고, 행복이 한꺼번에 빠져나간다.','warn');d({mind:-3});glitch()}spend()})}
 function sell(){p('중개 부스의 직원이 웃는다. “어떤 기억을 파실래요? 슬픈 건 싸게 쳐드려요.”','story');ch([{t:'불행한 하루를 판다 (+$14, 정신 −2)',sr:{mind:-2},f:()=>{d({cash:14,mind:-2});S.sold++;spend()}},{t:'평범한 추억을 판다 (+$28, 정신 −3)',sr:{mind:-3},f:()=>{d({cash:28,mind:-3});S.sold++;p('그날의 점심 메뉴가 기억나지 않는다.');spend()}},{t:'소중한 추억을 판다 (+$55, 정신 −4, 정신 상한 −1 영구)',sr:{mind:-4},f:()=>{d({cash:55});S.mm=Math.max(5,S.mm-1);p('<span class="bd">정신 상한 −1 (영구)</span>','d');d({mind:-4});S.sold++;p('그날의 얼굴이 기억나지 않는다. 어딘가의 전광판에서 누군가 그것을 보고 있을 것이다. 비워진 자리는 돌아오지 않는다.','warn');spend()}},{t:'그만둔다',f:back}])}
@@ -698,7 +802,14 @@ function skin(){const lv=S.sk,pr=skp();p('의사가 도면을 펼친다. “뼈�
 function neu(){p('전뇌화는 뇌를 전자기기와 연결한다. 정보를 곧바로 수신하고 사이코스페이스에 접속할 수 있다.','story');ch([{t:'전뇌화 시술 (크레딧 $120 · 해킹 +1, 사이코스페이스 접속, 정신 −2)',off:S.neuro||S.cash<120,f:()=>{vfx('surgery','전뇌화 시술 중…');S.neuro=1;d({cash:-120,mind:-2});p('눈앞에 문자열이 흐른다. 세상이 데이터로 읽히기 시작했다.','story');spend()}},{t:'나간다',f:back}])}
 function cyber(){document.body.classList.add('cyb');vfx('cyber','접속 중…');glitch();p(R(['차단 장벽 뒤에서 이름 없는 신호들이 속삭인다.','접속 프로토콜이 열리자 현실의 소리가 멀어진다.']),'story');
 const nl=ACT.filter(o=>o.cy&&avail(o));
-ch([{t:'데이터 해안을 탐색한다 (해킹 판정 목표 10 · 성공 $+50, 정신 −1, 새 이야기를 얻을 수도 / 실패 체력 −4, 정신 −3)',r:{a:'hk',dc:10,ng:{hp:-4,mind:-3}},f:()=>{S.psp++;res({a:'hk',dc:10,cod:'cyber',ok:{cash:50,mind:-1},ng:{hp:-4,mind:-3},ot:['데이터 조각을 긁어모아 빠져나왔다.'],nt:['출구가 닫혔다. 간신히 접속을 끊었지만 몸이 식은땀에 젖었다.'],fn:ok=>{if(ok&&rnd(100)<55)hear('cy')}},()=>{if(S.psp>=2&&rnd(100)<50)p(R(GH),'warn');spend()})}}].concat(nl.map(o=>{const id=o.id.slice(4);return{t:`${NPC[id].n} 접촉하기 (${NPC[id].ro} · 친밀도 ${S.npc[id]||0})`,f:()=>{S.used[o.id]=(S.used[o.id]||0)+1;S.cur=o.id;talk(id)}}})).concat([{t:'접속을 종료한다',f:back}]))}
+const CYA=[
+{id:'shore',t:'데이터 해안을 탐색한다 (해킹 판정 목표 10 · 성공 $+50, 정신 −1 / 실패 체력 −4, 정신 −3)',a:'hk',dc:10,ok:{cash:50,mind:-1},ng:{hp:-4,mind:-3},ot:['데이터 조각을 긁어모아 빠져나왔다.'],nt:['출구가 닫혔다. 간신히 접속을 끊었지만 몸이 식은땀에 젖었다.'],lc:45},
+{id:'barrier',t:'차단 장벽의 틈을 살핀다 (해킹 판정 목표 11 · 성공 정신 −1 / 실패 수배도 +1, 정신 −3)',a:'hk',dc:11,ok:{mind:-1},ng:{heat:1,mind:-3},ot:['경고 문구 사이로 장벽의 구조가 읽힌다.'],nt:['장벽이 당신의 접속 신호를 붙잡았다. 기록이 남았을지도 모른다.'],lc:55},
+{id:'log',t:'사망 접속자 로그를 열람한다 (해킹 판정 목표 11 · 성공 정신 −2 / 실패 체력 −2, 정신 −3)',a:'hk',dc:11,ok:{mind:-2},ng:{hp:-2,mind:-3},ot:['이름과 시각이 줄지어 흐른다. 그중 몇 줄이 눈에 박혔다.'],nt:['로그가 비명처럼 쏟아져 들어왔다. 눈앞이 하얗게 번진다.'],lc:55,h:()=>bonus('hk')>=5},
+{id:'queue',t:'삭제 대기열 구역에 접근한다 (해킹 판정 목표 12 · 성공 정신 −2 / 실패 체력 −4, 정신 −4)',a:'hk',dc:12,ok:{mind:-2},ng:{hp:-4,mind:-4},ot:['줄 서 있는 신호들 사이로 번호표가 보였다.'],nt:['대기열이 당신을 새 줄의 끝에 세우려 했다. 겨우 빠져나왔다.'],lc:60,h:()=>bonus('hk')>=7},
+{id:'room',t:'“첫 번째 접속자”의 방을 찾는다 (해킹 판정 목표 13 · 성공 정신 −3 / 실패 체력 −5, 정신 −4)',a:'hk',dc:13,ok:{mind:-3},ng:{hp:-5,mind:-4},ot:['문은 없는데 방은 있었다. 안쪽의 공기가 오래되어 있다.'],nt:['방이 당신을 밀어냈다. 접속이 억지로 끊겼다.'],lc:70,h:()=>bonus('hk')>=9&&S.psp>=4}];
+const cb=CYA.filter(x=>!x.h||x.h()).map(x=>({t:x.t,r:{a:x.a,dc:x.dc,ng:x.ng},f:()=>{S.psp++;res({a:x.a,dc:x.dc,cod:'cyber',ok:x.ok,ng:x.ng,ot:x.ot,nt:x.nt,fn:ok=>{if(ok&&rnd(100)<x.lc)hear('cy',9,x.id)}},()=>{if(S.psp>=2&&rnd(100)<50)p(R(GH),'warn');spend()})}}));
+ch(cb.concat(nl.map(o=>{const id=o.id.slice(4);return{t:`${NPC[id].n} 접촉하기 (${NPC[id].ro} · 친밀도 ${S.npc[id]||0})`,f:()=>{S.used[o.id]=(S.used[o.id]||0)+1;S.cur=o.id;talk(id)}}})).concat([{t:'접속을 종료한다',f:back}]))}
 /* ===== 메인 퀘스트 ===== */
 function q0(){p('벨이 울리는 뒷골목 바. 중개인은 당신의 왼쪽 관자놀이를 한참 바라본다. “완벽한 하루? 그 기억이 어디서 오는지 궁금한 거야?”','story');ch([{t:'크레딧 $30을 건넨다',off:S.cash<30,f:()=>{d({cash:-30});clue();spend()}},{t:'말로 구슬린다 (설득 판정 목표 9)',f:()=>res({a:'ch',dc:9,ng:{heat:1,mind:-1},ot:['중개인의 표정이 풀렸다.'],nt:['중개인이 비웃으며 신고 버튼을 눌렀다.'],fn:ok=>{if(ok)clue()}},spend)},{t:'나간다',f:back}])}
 function clue0(){S.q=1;p('중개인이 속삭인다. “행복한 기억은 자원자의 것이 아니야. 네 왼쪽 관자놀이의 포트는 수신용이 아니라 추출용이야. 잠든 사이 뉴록스 클리닉 서버로 올라가고, 유포리아가 그걸 팔지.”','story')}
@@ -755,9 +866,9 @@ const EV=[
 {s:1,h:()=>S.dep>=3,tx:['손끝이 떨린다. USB 없이는 아무것도 느껴지지 않는다.'],c:[{t:'이겨낸다 (은닉 판정 목표 9)',a:'st',dc:9,ok:{mind:1},ng:{hp:-1,mind:-2},ot:['버텼다. 세상이 천천히 색을 되찾는다.'],nt:['떨림이 멈추지 않는다.']},{t:'USB를 틀어 달랜다',off:()=>S.usb<=0,ok:{mind:2},fn:()=>{S.usb--;S.dep++}}]},
 {s:1,h:()=>S.chips.length>=3,tx:['칩들이 서로 충돌한다. 시야가 갈라지고 손이 의지와 다르게 움직인다.'],c:[{t:'시스템을 재부팅한다 (해킹 판정 목표 9)',a:'hk',dc:9,ok:{mind:1},ng:{mind:-3,hp:-2},ot:['충돌이 가라앉았다.'],nt:['오류가 머리를 관통했다.']},{t:'칩 하나를 뽑는다',fn:()=>{const k=S.chips.pop();p('<b>'+CH[k][0]+'</b>을 포트에서 뽑았다. 능력도 함께 사라진다.','warn')}}]}];
 
-EV.push({s:1,h:()=>hearLeft()>0&&S.day>=2,tx:['전광판 뒤편에서 작업복을 입은 사람들이 낮은 목소리로 무언가를 주고받는다.'],c:[{t:'엿듣는다 (은닉 6)',a:'st',dc:6,ng:{heat:1},ot:['“…명단이 클리닉 서버에 있다던데.” 단어 몇 개를 건졌다.'],nt:['들켰다. 날카로운 시선이 따라붙는다.'],fn:ok=>{if(ok)hearAny()}},{t:'모른 척한다'}]},
-{s:1,h:()=>hearLeft()>0&&S.day>=2,tx:['길바닥에 낡은 단말기가 떨어져 있다. 포트 접속 로그 일부가 남아 있다.'],c:[{t:'복구해 본다 (해킹 6)',a:'hk',dc:6,ng:{mind:-1},ot:['깨진 로그에서 쓸 만한 문장이 살아났다.'],nt:['복구 도중 역전류가 두통을 일으켰다.'],fn:ok=>{if(ok)hearAny()}},{t:'버려 둔다'}]},
-{s:1,h:()=>hearLeft()>0&&S.day>=3,tx:['술 취한 전직 클리닉 직원이 비틀거리며 말을 건다.'],c:[{t:'술을 사 준다 (크레딧 $10)',off:()=>S.cash<10,ok:{cash:-10},fn:()=>hearAny()},{t:'말을 건다 (설득 6)',a:'ch',dc:6,ot:['그가 눈물을 닦으며 비밀 하나를 털어놓았다.'],nt:['그는 침을 뱉고 사라졌다.'],fn:ok=>{if(ok)hearAny()}}]}); 
+EV.push({s:1,h:()=>genLeft('street')>0&&S.day>=3,tx:['전광판 뒤편에서 작업복을 입은 사람들이 낮은 목소리로 무언가를 주고받는다.'],c:[{t:'엿듣는다 (은닉 6)',a:'st',dc:6,ng:{heat:1},ot:['“…명단이 클리닉 서버에 있다던데.” 단어 몇 개를 건졌다.'],nt:['들켰다. 날카로운 시선이 따라붙는다.'],fn:ok=>{if(ok)hearGen('street')}},{t:'모른 척한다'}]},
+{s:1,h:()=>genLeft('net')>0&&S.day>=3,tx:['길바닥에 낡은 단말기가 떨어져 있다. 포트 접속 로그 일부가 남아 있다.'],c:[{t:'복구해 본다 (해킹 6)',a:'hk',dc:6,ng:{mind:-1},ot:['깨진 로그에서 쓸 만한 문장이 살아났다.'],nt:['복구 도중 역전류가 두통을 일으켰다.'],fn:ok=>{if(ok)hearGen('net')}},{t:'버려 둔다'}]},
+{s:1,h:()=>genLeft('clinic')>0&&S.day>=3,tx:['술 취한 전직 클리닉 직원이 비틀거리며 말을 건다.'],c:[{t:'술을 사 준다 (크레딧 $10)',off:()=>S.cash<10,ok:{cash:-10},fn:()=>hearGen('clinic')},{t:'말을 건다 (설득 6)',a:'ch',dc:6,ot:['그가 눈물을 닦으며 비밀 하나를 털어놓았다.'],nt:['그는 침을 뱉고 사라졌다.'],fn:ok=>{if(ok)hearGen('clinic')}}]}); 
 function gate(fn,label){if(!cur||!cur.querySelector('p:not(.d):not(.roll)')){return fn()}ch([{t:label||'다음 기록 보기 ▶ (위 기록을 다 읽었다면)',f:fn}])}
 function event(){gate(event0)}
 function event0(){const el=EV.filter(e=>!e.h||e.h()),sp2=el.filter(e=>e.s),ge=el.filter(e=>!e.s),e=(sp2.length&&(!ge.length||rnd(100)<65))?R(sp2):R(ge);en('<span class="tm ev">돌발</span>거리에서');if(e.pre)e.pre();if(/사이코시스|발작/.test(e.tx[0]))sfx('psy');if(/검문|갱단/.test(e.tx[0]))sfx('alarm');p(R(e.tx),'story');stats();ch(e.c.map(o=>({t:o.t,off:o.off&&o.off(),f:()=>res(o,go)})))}
@@ -818,7 +929,7 @@ d(o);if(S.mind<=3)p(R(HAL),'warn');if(check())return;dayCard();
 en('<span class="tm">'+S.day+'년차 아침</span><span class="ct">만 '+age()+'세</span>');p(R(MORN),'sys');p('<b>오늘의 도시 · '+cd().n+'</b> — '+cd().tx,'sys');if(S.cd=='smog')p('붉은 스모그에 목이 따갑다.','warn');p('생일이다. 만 '+age()+'세가 되었다.','story');
 S.shown=S.day*3;save();hub()}
 /* 시작 */
-function start(){cyberOff(1);stats.lo=false;S=null;cur=null;document.body.classList.remove('psy');mood();L.innerHTML='';C.innerHTML='';H.innerHTML='';U.innerHTML='';ST.innerHTML='';p('<h1>유포리아</h1>');p('당신은 태어날 때부터 왼쪽 관자놀이에 USB 포트가 심어져 있었다. 정부가 허락한 행복은 하루 세 번, 그 이상은 범죄다.');p('죽을 때까지 살아라. 그리고 이 도시가 무엇으로 굴러가는지 알아내라.','story');L.insertAdjacentHTML('beforeend',`<div class="guide"><h3>처음이라면 — 기본 안내</h3><ul><li><span class="mu">♪ 오른쪽 아래 음악 버튼</span>을 눌러 소리를 켜 주세요. 효과음과 배경음이 분위기를 만들어요.</li><li>한 해(1년차)는 <b>아침·점심·저녁</b>이고, 각 시간대마다 <b>행동 2번</b>이에요. 선택지는 5개이며 시간대마다 바뀌어요.</li><li>위쪽 게이지: <b>체력 0 = 사망</b>, <b>정신 0 = 사이코시스</b>, 식량은 밤마다 −1, <b>수배도 6 = 체포</b>. 빗금 친 부분은 영구히 잃은 한도예요.</li><li>선택지의 <b>성공 %</b>를 확인하세요. <span class="mu">☠ 표시</span>가 붙은 선택은 죽을 수 있어서 <b>두 번 눌러야</b> 실행돼요.</li><li>로그를 다 읽은 뒤 나오는 <b>“다음” 버튼</b>을 눌러야 다음 기록으로 넘어가요.</li><li><b>USB 시청</b>은 정신을 회복하지만 악몽이 섞여 있어요. 재생 중 건너뛰면 피해가 절반이에요.</li><li>엔딩은 죽을 때만 나오지 않아요. 조건을 채우면 결말이 열려요. 시술소·NPC·사이코스페이스에서 이 세계의 진실도 들을 수 있어요.</li></ul></div>`);const sv=load(),o=[];if(sv)o.push({t:'이어하기 ('+sv.day+'년차)',f:()=>{S=sv;S.npc=S.npc||{};L.innerHTML='';cur=null;S.shown=-1;hub()}});o.push({t:'새 게임',f:origin});ch(o)}
+function start(){cyberOff(1);stats.lo=false;S=null;cur=null;document.body.classList.remove('psy','psy1','psy2');stats.dg=0;mood();L.innerHTML='';C.innerHTML='';H.innerHTML='';U.innerHTML='';ST.innerHTML='';p('<h1>유포리아</h1>');p('당신은 태어날 때부터 왼쪽 관자놀이에 USB 포트가 심어져 있었다. 정부가 허락한 행복은 하루 세 번, 그 이상은 범죄다.');p('죽을 때까지 살아라. 그리고 이 도시가 무엇으로 굴러가는지 알아내라.','story');L.insertAdjacentHTML('beforeend',`<div class="guide"><h3>처음이라면 — 기본 안내</h3><ul><li><span class="mu">♪ 오른쪽 아래 음악 버튼</span>을 눌러 소리를 켜 주세요. 효과음과 배경음이 분위기를 만들어요.</li><li>한 해(1년차)는 <b>아침·점심·저녁</b>이고, 각 시간대마다 <b>행동 2번</b>이에요. 선택지는 5개이며 시간대마다 바뀌어요.</li><li>위쪽 게이지: <b>체력 0 = 사망</b>, <b>정신 0 = 사이코시스</b>, 식량은 밤마다 −1, <b>수배도 6 = 체포</b>. 빗금 친 부분은 영구히 잃은 한도예요.</li><li>선택지의 <b>성공 %</b>를 확인하세요. <span class="mu">☠ 표시</span>가 붙은 선택은 죽을 수 있어서 <b>두 번 눌러야</b> 실행돼요.</li><li>로그를 다 읽은 뒤 나오는 <b>“다음” 버튼</b>을 눌러야 다음 기록으로 넘어가요.</li><li><b>USB 시청</b>은 정신을 회복하지만 악몽이 섞여 있어요. 재생 중 건너뛰면 피해가 절반이에요.</li><li>엔딩은 죽을 때만 나오지 않아요. 조건을 채우면 결말이 열려요. 이 세계의 진실과 소문은 <b>어디에서, 무엇을 하느냐</b>에 따라 다르게 들려요. USB·사이코스페이스·사람들과의 대화에서만 얻는 이야기도 있어요.</li></ul></div>`);const sv=load(),o=[];if(sv)o.push({t:'이어하기 ('+sv.day+'년차)',f:()=>{S=sv;S.npc=S.npc||{};L.innerHTML='';cur=null;S.shown=-1;hub()}});o.push({t:'새 게임',f:origin});ch(o)}
 function origin(){L.innerHTML='';cur=null;p('<h2>출신 도시</h2>');p('당신 역시 부모에게서 태어난 평범한 인간이었다. 어느 도시에서 태어났는가.');ch([{t:'뉴록스: 칩 공장 노동자의 자녀 (크레딧 +20)',f:()=>pick('neurox',{cash:20})},{t:'유프론: 기억 상인의 조카 (식량 +2)',f:()=>pick('euphron',{food:2})},{t:'벨트랙: 기업 사택 출신 (크레딧 +10, 식량 +1)',f:()=>pick('veltrac',{cash:10,food:1})}])}
 function pick(city,b){L.innerHTML='';cur=null;p('<h2>첫 마이크로칩</h2>');p('정부가 권장하는 능력은 최대 두 개. 첫 칩은 무료로 이식된다. 능력 판정은 훈련과 일로 성장한다.');ch(Object.keys(CH).map(k=>({t:CH[k][0]+': '+CH[k][1],f:()=>{S={day:1,hp:10,mind:10,mm:10,cash:50,food:4,heat:0,usb:3,ap:2,per:0,dep:0,city,chips:[k],fc:k,at:{cb:1,hk:1,ch:1,st:1},xp:{cb:0,hk:0,ch:0,st:0},win:{cb:0,hk:0,ch:0,st:0},sk:0,neuro:0,q:0,sold:0,theft:0,psp:0,over:0,born:city,jobs:{},wc:{},usbN:0,trav:0,black:0,gave:0,used:{},offer:null,av:[],nw:{},ms:{},mq:[],fl:{},fame:0,champ:0,corp:0,crime:0,cd:'calm',npc:{},kn:{},rv:2,tm:{},badN:0,cod:'',cur:null,shown:-1};for(const x in b)S[x]+=b[x];L.innerHTML='';cur=null;p(ARR[city],'story');hub()}})))}
 start();
